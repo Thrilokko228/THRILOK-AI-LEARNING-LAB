@@ -1,0 +1,47 @@
+export const tracks = [
+{ name:"Machine Learning", icon:"◈", color:"cyan", topics:["Linear Regression","Logistic Regression","Polynomial Regression","Ridge Regression","Lasso Regression","Decision Trees","Random Forest","Gradient Boosting","XGBoost","Support Vector Machines","K-Nearest Neighbors","Naive Bayes","K-Means Clustering","Hierarchical Clustering","DBSCAN","PCA","t-SNE","Isolation Forest"] },
+{ name:"Deep Learning", icon:"✳", color:"violet", topics:["Artificial Neural Networks","Perceptrons","Backpropagation","Gradient Descent","Activation Functions","Convolutional Neural Networks","Recurrent Neural Networks","LSTM Networks","GRU Networks","Autoencoders","Variational Autoencoders","Generative Adversarial Networks","Diffusion Models"] },
+{ name:"NLP & Transformers", icon:"⌘", color:"blue", topics:["Text Preprocessing","Word Embeddings","Word2Vec","GloVe","FastText","Attention Mechanism","Self-Attention","Transformer Architecture","BERT","GPT"] },
+{ name:"Generative AI", icon:"✧", color:"pink", topics:["Large Language Models","Prompt Engineering","Retrieval-Augmented Generation","Vector Databases","Fine-Tuning"] },
+{ name:"Reinforcement Learning", icon:"♧", color:"green", topics:["Markov Decision Processes","Q-Learning","Deep Q-Networks","Policy Gradients"] },
+{ name:"Applied AI", icon:"⌬", color:"orange", topics:["AI Agents","Model Evaluation","Responsible AI"] }
+];
+export const allTopics=tracks.flatMap(t=>t.topics.map((name,i)=>({name,category:t.name,index:i})));
+export const descriptions={
+"Linear Regression":"Predict a continuous value by learning the best-fitting line through examples.",
+"Logistic Regression":"Estimate the probability of a class using a sigmoid or related link function.",
+"K-Means Clustering":"Discover groups by repeatedly assigning points to their nearest centroid.",
+"Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
+"Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
+"Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
+};
+export const pythonExamples={
+"Linear Regression":`import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1], [2], [3], [4], [5]])
+y = np.array([2, 3, 5, 4, 6])
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("slope:", model.coef_[0])
+print("intercept:", model.intercept_)
+print("prediction at x=6:", model.predict([[6]])[0])`,
+"K-Means Clustering":`import numpy as np
+from sklearn.cluster import KMeans
+
+X = np.array([[1, 2], [1, 3], [2, 2],
+              [8, 8], [9, 8], [8, 9]])
+model = KMeans(n_clusters=2, random_state=42, n_init=10)
+labels = model.fit_predict(X)
+print("cluster labels:", labels)
+print("centers:", model.cluster_centers_)`,
+"Logistic Regression":`from sklearn.linear_model import LogisticRegression
+
+X = [[0], [1], [2], [3], [4], [5]]
+y = [0, 0, 0, 1, 1, 1]
+model = LogisticRegression().fit(X, y)
+print("class:", model.predict([[2.5]])[0])
+print("probabilities:", model.predict_proba([[2.5]])[0])`
+};
