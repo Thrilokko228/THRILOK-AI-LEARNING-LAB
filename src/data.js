@@ -11,6 +11,7 @@ export const descriptions={
 "Linear Regression":"Predict a continuous value by learning the best-fitting line through examples.",
 "Logistic Regression":"Estimate the probability of a class using a sigmoid or related link function.",
 "K-Means Clustering":"Discover groups by repeatedly assigning points to their nearest centroid.",
+"Hierarchical Clustering":"Build nested groups by repeatedly merging the closest clusters and inspecting a dendrogram.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
