@@ -106,7 +106,7 @@ export default function LinearRegressionLesson({ tab }) {
     </>}
     {tab === "Mathematics" && <Mathematics />}
     {tab === "Python Code" && <>
-      <div className="lesson-block"><h3>From-scratch Python implementation</h3><p>This example uses only Python's built-in features. It learns slope and intercept by batch gradient descent, then reports training MSE and a prediction for a new input.</p><pre>{pythonCode}</pre><p><b>Expected output:</b> values should be close to slope 0.900, intercept 1.300, training MSE 0.260, and prediction 6.700. Small last-digit differences can occur due to rounding.</p></div>
+      <div className="lesson-block"><h3>From-scratch Python implementation</h3><p>This example uses only Python's built-in features. It learns slope and intercept by batch gradient descent, then reports training MSE and a prediction for a new input.</p><pre>{pythonCode}</pre><p><b>Expected output:</b> values should be close to slope 0.900, intercept 1.300, training MSE 0.380, and prediction 6.700. Small last-digit differences can occur due to rounding.</p></div>
       <div className="lesson-block"><h3>Understand the code</h3><ol><li>The two lists hold paired training inputs and targets.</li><li>The nested loops calculate prediction errors and accumulate gradients.</li><li>Dividing by n averages the gradients across the dataset.</li><li>The weight and bias are updated in the negative-gradient direction.</li><li>The final loop calculates predictions; MSE measures average squared training error.</li></ol></div>
     </>}
     {tab === "Practice" && <Practice />}
