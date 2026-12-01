@@ -1,17 +1,23 @@
 # THRILOK AI LEARNING LAB
 
-An original, lightweight, interactive AI learning platform for Machine Learning, Deep Learning, NLP, Transformers, Generative AI, Reinforcement Learning and Applied AI.
+A lightweight, browser-based AI learning platform for Machine Learning, Deep Learning, NLP & Transformers, Generative AI, Reinforcement Learning and Applied AI.
 
-## Included in this starter
+## Curriculum
 
-- Responsive dark learning dashboard with six curriculum tracks and 40+ topics
-- Search and category filters
-- Topic workspaces: Visualize, Concepts, Mathematics, Python Code and Practice
-- Interactive Linear Regression / Gradient Descent playground with live MSE, slope, intercept, learning-rate control and single-step updates
-- K-Means concept playground, attention-weight explorer and a live single-neuron calculator
-- Beginner-oriented explanations and Python examples for selected algorithms
+- **53 topics** across six learning paths.
+- Topic workspaces: Visualize, Concepts, Mathematics, Python Code and Practice.
+- A shared lesson framework with definitions, purpose, algorithm steps, conceptual process maps, formula/symbol areas, examples, knowledge checks and interview prompts.
+- Interactive Linear Regression / Gradient Descent playground with live MSE, slope, intercept, learning-rate control and single-step updates.
+- K-Means clustering playground, illustrative attention-weight explorer and live single-neuron calculator.
+- Python examples and algorithm unit tests for selected topics.
 
-Some catalogue topics currently use a clearly labelled planned-module state. The roadmap is to implement each lesson with a genuine algorithm simulation, worked mathematics, from-scratch Python, expected output, exercises and tests before marking it complete.
+## Lesson coverage status
+
+Every curriculum topic now has a structured lesson outline. Six foundational topics currently have more detailed topic-specific content seeds: Linear Regression, Logistic Regression, K-Means Clustering, Gradient Descent, Artificial Neural Networks and Self-Attention.
+
+**Important:** A structured outline is not the same as a fully completed lesson. Dedicated interactive simulations, complete mathematical derivations, from-scratch Python implementations, verified expected outputs and expanded quizzes are still being developed topic by topic. The interface labels outline and detailed-seed states rather than claiming all 53 lessons are complete.
+
+See [docs/LESSON_SYSTEM.md](docs/LESSON_SYSTEM.md) for the lesson standard and rollout plan.
 
 ## Run locally
 
@@ -24,12 +30,15 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Production build
+## Tests and production build
 
 ```bash
+npm test
 npm run build
 npm run preview
 ```
+
+GitHub Actions runs the test suite and production build on pushes and pull requests.
 
 ## Principles
 
