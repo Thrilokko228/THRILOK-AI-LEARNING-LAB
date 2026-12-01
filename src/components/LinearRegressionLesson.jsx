@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const pythonCode = \`# Linear Regression from scratch (one feature)
+const pythonCode = `# Linear Regression from scratch (one feature)
 # Dataset: study hours (x) and test score (y)
 x_values = [1.0, 2.0, 3.0, 4.0, 5.0]
 y_values = [2.0, 3.0, 5.0, 4.0, 6.0]
@@ -33,7 +33,7 @@ mse = sum((pred - actual) ** 2
 print(f"Learned slope: {weight:.3f}")
 print(f"Learned intercept: {bias:.3f}")
 print(f"Training MSE: {mse:.3f}")
-print(f"Prediction for 6 study hours: {weight * 6 + bias:.3f}")\`;
+print(f"Prediction for 6 study hours: {weight * 6 + bias:.3f}")`;
 
 function ConceptDiagram() {
   return <div className="lr-diagram" role="img" aria-label="Input feature goes into a linear model, which produces a continuous prediction that is compared with the actual value to calculate error">
