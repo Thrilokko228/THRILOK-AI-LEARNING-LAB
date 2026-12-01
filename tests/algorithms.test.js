@@ -39,3 +39,25 @@ test("gradient step exposes correct MSE gradients for a hand-worked example", ()
   assert.ok(Math.abs(next.slope - 1.6) < 1e-12);
   assert.ok(Math.abs(next.intercept - (8 / 30)) < 1e-12);
 });
+
+import { assignClusters, updateCentroids } from "../src/algorithms/kmeans.js";
+
+test("K-Means assignment selects the nearest centroid", () => {
+  const points = [[1, 2], [9, 8], [2, 3]];
+  const centroids = [[1, 1], [8, 8]];
+  assert.deepEqual(assignClusters(points, centroids), [0, 1, 0]);
+});
+
+test("K-Means update moves centroids to the arithmetic mean", () => {
+  const points = [[1, 2], [3, 4], [8, 8]];
+  const labels = [0, 0, 1];
+  const centroids = [[0, 0], [9, 9]];
+  assert.deepEqual(updateCentroids(points, labels, centroids), [[2, 3], [8, 8]]);
+});
+
+test("K-Means update keeps the previous centroid for an empty cluster", () => {
+  const points = [[1, 2], [2, 3]];
+  const labels = [0, 0];
+  const centroids = [[0, 0], [7, 7]];
+  assert.deepEqual(updateCentroids(points, labels, centroids), [[1.5, 2.5], [7, 7]]);
+});
