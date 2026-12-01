@@ -12,6 +12,7 @@ export function clusterDistance(a, b, points, linkage = "single") {
   return distances.reduce((sum, value) => sum + value, 0) / distances.length;
 }
 export function agglomerativeClustering(points, linkage = "single") {
+  if (!["single", "complete", "average"].includes(linkage)) throw new Error("Linkage must be single, complete or average.");
   if (!Array.isArray(points) || points.length < 2) throw new Error("Provide at least two points.");
   const dimensions = points[0].length;
   if (!dimensions || points.some(point => point.length !== dimensions || point.some(v => !Number.isFinite(v)))) throw new Error("Points must have equal dimensions and finite values.");
