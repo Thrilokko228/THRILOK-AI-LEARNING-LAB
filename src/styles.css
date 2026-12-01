@@ -20,3 +20,14 @@
 .lesson-check{border:0;border-radius:6px;background:#55ccdc;color:#07131e;font-weight:700;padding:10px 15px;font-size:11px}.lesson-check:disabled{opacity:.4;cursor:not-allowed}
 .quiz-correct{color:#70dfb6!important}.quiz-incorrect{color:#f0bb80!important}
 @media(max-width:760px){.lesson-panel{padding:15px}.lesson-panel-heading{align-items:flex-start;flex-direction:column}.lesson-flow{display:grid;grid-template-columns:1fr}.lesson-flow-arrow{transform:rotate(90deg);justify-self:center}}
+
+
+/* Linear Regression detailed lesson */
+.lr-diagram{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin:17px 0}
+.lr-diagram>div{flex:1;min-width:145px;display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #31566b;border-radius:8px;background:linear-gradient(145deg,#122b3d,#101e30)}
+.lr-diagram small{font:9px 'DM Mono';color:#60cddd;letter-spacing:.5px}
+.lr-diagram b{font:500 12px 'DM Sans';color:#d5e5f4}
+.lr-diagram>span{align-self:center;color:#63d8e6;font-size:18px}
+.lesson-block ul{padding-left:21px}
+.lesson-block pre{white-space:pre;overflow:auto;background:#080f1b;border:1px solid #273b52;border-radius:8px;padding:18px;color:#b9e6e8;font:11px/1.8 'DM Mono'}
+@media(max-width:760px){.lr-diagram{display:grid;grid-template-columns:1fr}.lr-diagram>span{transform:rotate(90deg);justify-self:center}}
