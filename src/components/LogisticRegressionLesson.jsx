@@ -113,7 +113,7 @@ export default function LogisticRegressionLesson({ tab }) {
     </>}
     {tab === "Mathematics" && <Mathematics />}
     {tab === "Python Code" && <>
-      <div className="lesson-block"><h3>Binary logistic regression from scratch</h3><p>This one-feature example uses only Python built-ins. It learns a weight and bias with batch gradient descent on binary cross-entropy's simplified gradients.</p><pre>{pythonCode}</pre><p><b>Expected output:</b> the learned weight should be positive; the predicted probability for 5 hours should be higher than for 2 hours, and the 5-hour class should be 1. Exact parameter values are deterministic for this code, but are not needed to understand the relationship.</p></div>
+      <div className="lesson-block"><h3>Binary logistic regression from scratch</h3><p>This one-feature example uses only Python built-ins. It learns a weight and bias with batch gradient descent on binary cross-entropy's simplified gradients.</p><pre>{pythonCode}</pre><p><b>Expected output:</b> Learned weight: 3.221\nLearned bias: -11.099\nProbability of passing after 2 hours: 0.009\nProbability of passing after 5 hours: 0.993\nClass at threshold 0.5 for 5 hours: 1</p></div>
       <div className="lesson-block"><h3>Understand the code</h3><ol><li>The feature list stores study hours; labels are 0 or 1.</li><li>Sigmoid converts the linear score into a probability.</li><li>The difference between predicted probability and actual label gives the per-example error term.</li><li>The code averages gradients across all training examples and updates weight and bias.</li><li>The final function returns a probability; the threshold converts it into a class.</li></ol></div>
     </>}
     {tab === "Practice" && <Practice />}
