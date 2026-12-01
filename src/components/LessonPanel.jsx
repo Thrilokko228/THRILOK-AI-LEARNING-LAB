@@ -1,0 +1,47 @@
+import React, { useMemo, useState } from "react";
+import { getLesson } from "../data/lessonBlueprint.js";
+
+function ProcessDiagram({ steps }) {
+  const labels = steps.slice(0, 4);
+  return <div className="lesson-flow" role="img" aria-label={"Learning workflow: " + labels.join(", then ")}>
+    {labels.map((step, i) => <React.Fragment key={i}>
+      <div className="lesson-flow-node"><small>STEP {i + 1}</small><b>{step}</b></div>
+      {i < labels.length - 1 && <span className="lesson-flow-arrow">→</span>}
+    </React.Fragment>)}
+  </div>;
+}
+
+export default function LessonPanel({ topic, tab }) {
+  const lesson = useMemo(() => getLesson(topic.name, topic.category), [topic.name, topic.category]);
+  const [answer, setAnswer] = useState(null);
+  const [revealed, setRevealed] = useState(false);
+  if (tab === "Visualize") return null;
+
+  return <section className="lesson-panel">
+    <div className="lesson-panel-heading">
+      <div><span className="eyebrow">LESSON GUIDE · {lesson.category.toUpperCase()}</span><h2>{lesson.title}</h2></div>
+      <span className={"lesson-state " + (lesson.status === "content-seed" ? "seed" : "outline")}>{lesson.status === "content-seed" ? "DETAILED CONTENT SEED" : "STRUCTURED OUTLINE"}</span>
+    </div>
+    {tab === "Concepts" && <>
+      <div className="lesson-block"><h3>01 · Simple definition</h3><p>{lesson.definition}</p></div>
+      <div className="lesson-block"><h3>02 · Why does it matter?</h3><p>{lesson.why}</p></div>
+      <div className="lesson-block"><h3>03 · How it works</h3><ol>{lesson.steps.map((s,i)=><li key={i}>{s}</li>)}</ol></div>
+      <div className="lesson-block"><h3>04 · Visual workflow</h3><ProcessDiagram steps={lesson.visualSteps}/><p className="hint">This is a conceptual process map. A dedicated interactive simulation is added separately when available.</p></div>
+      <div className="lesson-block"><h3>05 · Worked example</h3><p>{lesson.example}</p></div>
+    </>}
+    {tab === "Mathematics" && <>
+      <div className="lesson-block"><h3>Mathematical idea</h3><div className="lesson-equation">{lesson.formula}</div><p>{lesson.symbols}</p></div>
+      <div className="lesson-block"><h3>How to study the equation</h3><ol><li>Identify the input values and model parameters.</li><li>Substitute a small numerical example.</li><li>Calculate each operation in order.</li><li>Interpret what the result means for the original problem.</li><li>Check assumptions, units and edge cases.</li></ol></div>
+      <p className="hint">The formula and symbol notes are topic-specific where authored. A complete digit-by-digit derivation is part of the detailed lesson rollout.</p>
+    </>}
+    {tab === "Python Code" && <>
+      <div className="lesson-block"><h3>Implementation roadmap</h3><p>Start with a tiny dataset, implement the main steps in plain Python, inspect intermediate values, then compare your result with a trusted library implementation.</p><ol><li>Import only the libraries needed.</li><li>Create a small, understandable dataset.</li><li>Implement or call the algorithm.</li><li>Print intermediate values and final output.</li><li>Test one normal case and one edge case.</li></ol></div>
+      <div className="lesson-block"><h3>Code example</h3><pre>{`# ${lesson.title}\n# A topic-specific from-scratch implementation\n# and expected output are being added to this lesson.\n\nprint("First understand the inputs and outputs.")`}</pre></div>
+    </>}
+    {tab === "Practice" && <>
+      <div className="lesson-block"><h3>Quick knowledge check</h3><p>{lesson.quiz.q}</p><div className="lesson-choices">{lesson.quiz.options.map((option,i)=><button key={i} className={answer===i?"selected":""} onClick={()=>{setAnswer(i);setRevealed(false)}}>{String.fromCharCode(65+i)}. {option}</button>)}</div><button className="lesson-check" disabled={answer===null} onClick={()=>setRevealed(true)}>Check answer</button>{revealed&&<p className={answer===lesson.quiz.answer?"quiz-correct":"quiz-incorrect"}>{answer===lesson.quiz.answer?"Correct! ":"Not quite. "}{lesson.quiz.explain}</p>}</div>
+      <div className="lesson-block"><h3>Practice task</h3><p>Write a short explanation of {lesson.title}, list its inputs and outputs, and give one real-world problem where it could be useful. Then identify one limitation.</p></div>
+      <div className="lesson-block"><h3>Interview question</h3><p>{lesson.interview}</p></div>
+    </>}
+  </section>;
+}
