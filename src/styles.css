@@ -31,3 +31,9 @@
 .lesson-block ul{padding-left:21px}
 .lesson-block pre{white-space:pre;overflow:auto;background:#080f1b;border:1px solid #273b52;border-radius:8px;padding:18px;color:#b9e6e8;font:11px/1.8 'DM Mono'}
 @media(max-width:760px){.lr-diagram{display:grid;grid-template-columns:1fr}.lr-diagram>span{transform:rotate(90deg);justify-self:center}}
+
+/* K-Means visualization legend */
+.cluster-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0;color:#a9bad0;font:10px 'DM Mono'}
+.cluster-legend span{display:flex;align-items:center;gap:7px}
+.cluster-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.actions button:disabled{opacity:.55;cursor:not-allowed}
