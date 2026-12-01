@@ -6,6 +6,8 @@ import LessonPanel from "./components/LessonPanel.jsx";
 import LinearRegressionLesson from "./components/LinearRegressionLesson.jsx";
 import LogisticRegressionLesson from "./components/LogisticRegressionLesson.jsx";
 import KMeansLesson from "./components/KMeansLesson.jsx";
+import HierarchicalClusteringLesson from "./components/HierarchicalClusteringLesson.jsx";
+import { HierarchicalDemo } from "./components/HierarchicalClusteringLesson.jsx";
 import { sigmoid, classifyProbability } from "./algorithms/logisticRegression.js";
 const Icon=({children})=><span className="icon">{children}</span>;
 function Regression(){const [w,W]=useState(.4),[b,B]=useState(.5),[rate,R]=useState(.035),[steps,S]=useState(0);const pts=[[1.1,2.2],[1.8,2.9],[2.4,3.1],[3.2,4.4],[3.8,4.1],[4.6,5.3],[5.1,5],[6,6.4]];const loss=pts.reduce((a,[x,y])=>a+(y-w*x-b)**2,0)/pts.length;function step(){const next=gradientStep(pts.map(([x,y])=>({x,y})),w,b,rate);W(next.slope);B(next.intercept);S(steps+1)}return <div className="experiment"><div className="metrics"><div><small>MSE LOSS</small><b>{loss.toFixed(4)}</b></div><div><small>SLOPE</small><b>{w.toFixed(3)}</b></div><div><small>INTERCEPT</small><b>{b.toFixed(3)}</b></div><div><small>UPDATES</small><b>{steps}</b></div></div><svg viewBox="0 0 500 260" className="plot"><line x1="35" y1="220" x2="475" y2="220"/><line x1="35" y1="20" x2="35" y2="220"/>{[0,1,2,3,4,5,6,7].map(x=><g key={x}><line className="grid" x1={35+x*62} y1="20" x2={35+x*62} y2="220"/><text x={35+x*62} y="240" textAnchor="middle">{x}</text></g>)}{[0,2,4,6,8].map(y=><g key={y}><line className="grid" x1="35" y1={220-y*24} x2="475" y2={220-y*24}/><text x="22" y={224-y*24}>{y}</text></g>)}<line className="fit" x1="35" y1={220-b*24} x2="475" y2={220-(w*7+b)*24}/>{pts.map(([x,y],i)=><circle key={i} cx={35+x*62} cy={220-y*24} r="5" className="point"/>)}</svg><label>Learning rate <b>{rate.toFixed(3)}</b><input type="range" min=".001" max=".12" step=".001" value={rate} onChange={e=>R(+e.target.value)}/></label><div className="actions"><button onClick={step}>↗ One gradient step</button><button className="secondary" onClick={()=>{W(.4);B(.5);S(0)}}>↺ Reset</button></div><p className="hint">Each step computes the derivatives of mean squared error and updates the slope and intercept.</p></div>}
@@ -40,6 +42,8 @@ function App() {
         ? <Regression />
         : topic.name === "K-Means Clustering"
           ? <KMeans />
+          : topic.name === "Hierarchical Clustering"
+            ? <HierarchicalDemo />
           : topic.name === "Self-Attention" || topic.name === "Attention Mechanism"
             ? <Attention />
             : topic.name === "Artificial Neural Networks" || topic.name === "Perceptrons" || topic.name === "Activation Functions"
@@ -67,7 +71,7 @@ function App() {
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
         ))}
       </nav>
-      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
+      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
     </>
   ) : (
     <>
