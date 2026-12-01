@@ -29,3 +29,13 @@ test("accuracy and confusion matrix calculate classification results", () => {
   const result = confusionMatrix(["cat","dog"], ["cat","cat"], ["cat","dog"]);
   assert.deepEqual(result.matrix, [[1,0],[1,0]]);
 });
+
+
+test("gradient step exposes correct MSE gradients for a hand-worked example", () => {
+  const points = [{x:1,y:2},{x:2,y:3},{x:3,y:5}];
+  const next = gradientStep(points, 1, 0, 0.1);
+  assert.ok(Math.abs(next.slopeGradient - (-6)) < 1e-12);
+  assert.ok(Math.abs(next.interceptGradient - (-8 / 3)) < 1e-12);
+  assert.ok(Math.abs(next.slope - 1.6) < 1e-12);
+  assert.ok(Math.abs(next.intercept - (8 / 30)) < 1e-12);
+});
