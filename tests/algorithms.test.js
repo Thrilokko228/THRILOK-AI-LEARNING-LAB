@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { meanSquaredError, gradientStep, predictLinear } from "../src/algorithms/linearRegression.js";
+import { kMeans } from "../src/algorithms/kmeans.js";
+import { accuracy, confusionMatrix } from "../src/algorithms/metrics.js";
+
+test("linear regression predicts using slope and intercept", () => {
+  assert.equal(predictLinear(3, 2, 1), 7);
+});
+
+test("one gradient step reduces loss on a simple dataset", () => {
+  const points = [{x:1,y:2},{x:2,y:4},{x:3,y:6}];
+  const before = meanSquaredError(points, 0, 0);
+  const next = gradientStep(points, 0, 0, 0.05);
+  const after = meanSquaredError(points, next.slope, next.intercept);
+  assert.ok(after < before, `expected loss to decrease: ${before} -> ${after}`);
+});
+
+test("K-Means returns one label per point and requested centroids", () => {
+  const points = [[1,1],[1,2],[8,8],[9,8]];
+  const result = kMeans(points, 2, 50);
+  assert.equal(result.labels.length, points.length);
+  assert.equal(result.centroids.length, 2);
+  assert.ok(result.labels.every(label => label === 0 || label === 1));
+});
+
+test("accuracy and confusion matrix calculate classification results", () => {
+  assert.equal(accuracy(["a","b","a"], ["a","b","b"]), 2/3);
+  const result = confusionMatrix(["cat","dog"], ["cat","cat"], ["cat","dog"]);
+  assert.deepEqual(result.matrix, [[1,0],[1,0]]);
+});
