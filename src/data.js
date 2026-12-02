@@ -14,6 +14,7 @@ export const descriptions={
 "Hierarchical Clustering":"Build nested groups by repeatedly merging the closest clusters and inspecting a dendrogram.",
 "DBSCAN":"Group dense regions of points and identify isolated observations as noise using epsilon and minimum-points settings.",
 "PCA":"Reduce feature dimensions by projecting centered data onto directions that preserve the most variance.",
+"t-SNE":"Visualize high-dimensional data in two or three dimensions while emphasizing local neighborhood relationships.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
