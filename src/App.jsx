@@ -121,8 +121,6 @@ function App() {
             ? <AdvancedMLDemo topic={topic.name} />
           : isGenAITopic(topic.name)
             ? <GenAIDemo topic={topic.name} />
-          : isGenAITopic(topic.name)
-            ? <GenAIDemo topic={topic.name} />
           : topic.name === "Self-Attention" || topic.name === "Attention Mechanism"
             ? <Attention />
             : topic.name === "Artificial Neural Networks" || topic.name === "Perceptrons" || topic.name === "Activation Functions"
