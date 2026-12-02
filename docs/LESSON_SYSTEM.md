@@ -17,10 +17,10 @@ Every one of the 53 curriculum topics uses the same learning contract:
 ## Current implementation status
 
 - All 53 topics have a structured lesson record and a reusable lesson UI.
-- Dedicated detailed lessons and interactive modules are implemented for Linear Regression, Logistic Regression, K-Means Clustering, Hierarchical Clustering, DBSCAN, PCA and t-SNE. Additional topic-specific content seeds exist for Gradient Descent, Artificial Neural Networks and Self-Attention.
+- All 53 curriculum topics are connected to topic-specific lesson workspaces. Shared lesson components cover related topics while providing distinct topic explanations, equations, code examples and interactive controls.
 - Browser simulations include regression optimization, classification probability, clustering and dendrograms, density clustering, PCA/t-SNE projections, anomaly scoring, perceptron gates, activation curves, backpropagation on XOR, convolution filters, recurrent hidden states, LSTM/GRU gates, latent-space compression and sampling, adversarial losses, diffusion noising, tokenization, embedding similarity, attention and causal masking.
-- The attention-weight explorer is explicitly illustrative; it is not claiming to expose attention weights from a trained language model.
-- The full 53-topic curriculum is now wired to topic-specific lesson content and a relevant interactive learning workspace. Several related topics share a reusable component with different topic-specific explanations and controls. Continued refinement is still needed to deepen numerical walkthroughs, code outputs, tests and accessibility.
+- The attention-weight explorer and several neural/generative demonstrations are explicitly educational simulations; they do not claim to expose outputs from or train a production-scale pretrained model.
+- The full 53-topic curriculum is now wired to topic-specific lesson content and a relevant interactive learning workspace. The automated JavaScript test suite and Vite production build pass on the latest verified commit. Continued refinement is still needed to add deeper digit-by-digit worked examples, expected output for every Python example, more edge-case tests and accessibility review.
 
 ## Rollout order
 
