@@ -121,7 +121,7 @@ previous_state = 0.2
 input_value = 0.5
 weighted_input = 1.0 * input_value + 0.5 * previous_state
 new_state = math.tanh(weighted_input)
-print("new hidden state:", round(new_state, 3))`, output:"new hidden state: 0.604", note:"Computes one simplified tanh recurrent state update." },
+print("new hidden state:", round(new_state, 3))`, output:"new hidden state: 0.537", note:"Computes one simplified tanh recurrent state update." },
 "LSTM Networks": { code:`forget_gate, old_cell = 0.8, 2.0
 input_gate, candidate = 0.5, 1.0
 new_cell = forget_gate*old_cell + input_gate*candidate
