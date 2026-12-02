@@ -1,33 +1,21 @@
 # Development roadmap
 
-## Milestone 1 — Foundation
-- [x] React + Vite starter application
-- [x] Six curriculum tracks and topic index
-- [x] Initial interactive demos
-- [x] Dedicated source folders and project structure guide
+## Foundation and curriculum
+- [x] React + Vite browser application and six learning paths
+- [x] 53-topic curriculum index and topic workspaces
+- [x] Topic-specific equations, symbol notes and numerical worked examples
+- [x] Topic-specific Python examples with automated CI verification
+- [x] Algorithm helpers and automated JavaScript tests
+- [x] Interactive teaching playgrounds across ML, DL, NLP, GenAI, RL and Applied AI
+- [x] Local-browser curriculum progress tracking
 
-## Milestone 2 — Core algorithm library
-- [x] Linear regression prediction, MSE, and gradient update helpers
-- [x] Educational K-Means implementation
-- [x] Classification accuracy and confusion matrix helpers
-- [x] First from-scratch Python examples
+## Remaining quality gates
+- [ ] Replace every conceptual/static diagram with a labelled, topic-specific interactive visualization where it improves understanding
+- [ ] Expand all 53 lessons into full beginner-friendly derivations, including intermediate arithmetic and assumptions
+- [ ] Independently execute and verify all Python examples with pinned dependency environments where required
+- [ ] Add topic-specific multi-question quizzes, answer explanations and graded practice tasks
+- [ ] Add keyboard-only, screen-reader and reduced-motion accessibility checks
+- [ ] Add responsive visual regression and cross-browser checks
+- [ ] Publish a hosted production deployment and document its URL
 
-## Milestone 3 — Learning experience
-- [ ] Replace illustrative demos with algorithm-backed visualizations
-- [ ] Add complete lesson pages with definitions, diagrams, equations, worked examples, and limitations
-- [ ] Add practice questions with answer feedback
-- [ ] Add progress tracking
-
-## Milestone 4 — Curriculum expansion
-- [ ] Complete classical machine learning modules
-- [ ] Complete deep learning modules
-- [ ] Complete NLP and transformer modules
-- [ ] Complete generative AI and agent modules
-- [ ] Complete reinforcement learning and applied AI modules
-
-## Quality and accessibility
-- [ ] Add automated unit tests
-- [ ] Add keyboard-accessible controls and reduced-motion support
-- [ ] Validate responsive layouts and browser compatibility
-
-The checkboxes describe repository status, not promises that unbuilt features already work.
+The checked items above are implemented in the repository and covered by the current build/test workflow. The unchecked items are genuine remaining completion work; the project is not described as fully finished until these quality gates are completed and verified.
