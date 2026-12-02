@@ -53,6 +53,11 @@ export const descriptions={
 "AI Agents":"Observe context, plan actions, use tools and verify progress toward a goal.",
 "Model Evaluation":"Measure model quality on held-out data using task-appropriate metrics and error analysis.",
 "Responsible AI":"Design and deploy AI with attention to fairness, privacy, safety, transparency and accountability.",
+"Large Language Models":"Generate and understand text by modeling token sequences with large neural networks.",
+"Prompt Engineering":"Design task instructions, context and output constraints to guide language-model responses.",
+"Retrieval-Augmented Generation":"Retrieve relevant external evidence and provide it as context to a language model.",
+"Vector Databases":"Store embeddings and retrieve similar vectors using nearest-neighbor search.",
+"Fine-Tuning":"Continue training a pretrained model on curated examples to adapt it to a task or domain.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
