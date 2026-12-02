@@ -16,11 +16,11 @@ Every one of the 53 curriculum topics uses the same learning contract:
 
 ## Current implementation status
 
-- All 53 topics have a structured lesson record and a reusable lesson UI.
+- All 53 topics have a structured lesson record and a reusable lesson UI; all topics now include a topic-specific equation, symbol definitions and a numerical worked example.
 - All 53 curriculum topics are connected to topic-specific lesson workspaces. Shared lesson components cover related topics while providing distinct topic explanations, equations, code examples and interactive controls.
 - Browser simulations include regression optimization, classification probability, clustering and dendrograms, density clustering, PCA/t-SNE projections, anomaly scoring, perceptron gates, activation curves, backpropagation on XOR, convolution filters, recurrent hidden states, LSTM/GRU gates, latent-space compression and sampling, adversarial losses, diffusion noising, tokenization, embedding similarity, attention and causal masking.
 - The attention-weight explorer and several neural/generative demonstrations are explicitly educational simulations; they do not claim to expose outputs from or train a production-scale pretrained model.
-- The full 53-topic curriculum is now wired to topic-specific lesson content and a relevant interactive learning workspace. The automated JavaScript test suite and Vite production build pass on the latest verified commit. Continued refinement is still needed to add deeper digit-by-digit worked examples, expected output for every Python example, more edge-case tests and accessibility review.
+- The full 53-topic curriculum is wired to topic-specific lesson content and a relevant interactive learning workspace. The automated suite currently contains 112 JavaScript tests. CI syntax-checks all 22 Python examples and executes the 15 examples that use only the standard library; seven examples requiring PyTorch, NumPy or scikit-learn are syntax-only so CI remains lightweight. The latest verified run passed. Continued refinement is still needed for deeper digit-by-digit derivations, expected output for every external-dependency example, more edge-case tests and accessibility review.
 
 ## Rollout order
 
@@ -41,4 +41,4 @@ MDPs, Q-learning, DQN and policy gradients.
 
 ## Completion rule
 
-A topic should only be marked complete after its explanation, diagram, interactive behavior (where appropriate), mathematical derivation, runnable Python example with expected output, practice content and tests have been reviewed. A placeholder or generated generic outline must never be presented as a finished lesson.
+A topic should only be marked fully complete after its explanation, diagram, interactive behavior (where appropriate), mathematical derivation, runnable Python example with expected output, practice content and tests have been reviewed. A worked-example seed is useful progress, but is not equivalent to a fully reviewed lesson. A placeholder or generated generic outline must never be presented as a finished lesson.
