@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {dbscan,euclideanDistance,regionQuery} from "../src/algorithms/dbscan.js";
+const points=[[0,0],[.2,0],[0,.2],[5,5],[5.2,5],[5,5.2],[10,10]];
+test("Euclidean distance",()=>assert.equal(euclideanDistance([0,0],[3,4]),5));
+test("region query includes self and boundary points",()=>assert.deepEqual(regionQuery([[0,0],[1,0],[1.1,0]],0,1),[0,1]));
+test("finds two dense clusters and an outlier",()=>{const r=dbscan(points,.5,3);assert.equal(r.clusterCount,2);assert.equal(r.labels[0],r.labels[1]);assert.notEqual(r.labels[0],r.labels[3]);assert.deepEqual(r.noisePoints,[6]);});
+test("distinguishes core and border points",()=>{const r=dbscan([[0,0],[.2,0],[0,.2],[.5,0]],.31,3);assert.ok(r.corePoints.includes(0));assert.ok(r.borderPoints.includes(3));});
+test("a point initially marked noise can later join a cluster",()=>{const r=dbscan([[0,0],[.2,0],[0,.2],[.5,0]],.31,3);assert.notEqual(r.labels[3],-1);});
+test("trace finishes with returned labels",()=>{const r=dbscan(points,.5,3);assert.ok(r.trace.length>0);assert.deepEqual(r.trace.at(-1).labels,r.labels);});
+test("rejects invalid parameters and malformed points",()=>{assert.throws(()=>dbscan(points,0,3),/Epsilon/);assert.throws(()=>dbscan(points,1,0),/minPts/);assert.throws(()=>dbscan([[0,0],[1]],1,2),/equal dimensions/);assert.throws(()=>dbscan([],1,2),/at least one/);});
