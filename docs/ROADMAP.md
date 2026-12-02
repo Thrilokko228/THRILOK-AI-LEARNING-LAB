@@ -1,24 +1,23 @@
 # Development roadmap
 
-## Foundation and curriculum
-- [x] React + Vite browser application and six learning paths
-- [x] 53-topic curriculum index and topic workspaces
-- [x] Topic-specific equations, symbol notes and numerical worked examples
-- [x] Topic-specific Python examples with automated CI verification
-- [x] Algorithm helpers and automated JavaScript tests
-- [x] Interactive teaching playgrounds across ML, DL, NLP, GenAI, RL and Applied AI
-- [x] Local-browser curriculum progress tracking
+## Implemented and connected
+- [x] React + Vite application with six learning paths and all 53 curriculum topics
+- [x] Topic-specific lesson workspaces and browser-based interactive playgrounds
+- [x] Topic-specific definitions, purpose, steps, formulas, symbol notes and numerical examples
+- [x] One Python demonstration with expected output for every curriculum topic
+- [x] Automated execution and exact expected-output checks for all 53 in-app Python demonstrations
+- [x] Standalone Python examples syntax validation and standard-library execution in CI
+- [x] Three-question scored assessments for every topic, including explanations and retry
+- [x] Interactive, keyboard-operable process diagrams for the shared lesson framework
+- [x] Local-browser progress tracking and curriculum completion percentage
+- [x] Keyboard focus visibility, skip navigation and reduced-motion styling
+- [x] JavaScript tests, Python verification and Vite production build in GitHub Actions
 
-## Remaining quality gates
+## Remaining release-quality work
+- [ ] Expand all topics into full beginner-friendly mathematical derivations with intermediate calculations and assumptions
+- [ ] Add assistive-technology testing with screen readers and keyboard-only workflows
+- [ ] Add responsive visual regression and cross-browser testing on real browsers/devices
+- [ ] Review every topic-specific playground for scientific fidelity, edge cases and limitations
+- [ ] Add a hosted production deployment and verify its public URL
 
-Keyboard support has been improved with a skip link, visible focus indicators and reduced-motion handling. These are implementation steps, not a substitute for manual keyboard and screen-reader testing.
-- [ ] Replace every conceptual/static diagram with a labelled, topic-specific interactive visualization where it improves understanding
-- [ ] Expand all 53 lessons into full beginner-friendly derivations, including intermediate arithmetic and assumptions
-- [ ] Independently execute and verify all Python examples with pinned dependency environments where required
-- [x] Add three-question topic-specific assessments with answer explanations and scoring
-- [ ] Expand assessments into graded project-style practice tasks
-- [ ] Add keyboard-only, screen-reader and reduced-motion accessibility checks
-- [ ] Add responsive visual regression and cross-browser checks
-- [ ] Publish a hosted production deployment and document its URL
-
-The checked items above are implemented in the repository and covered by the current build/test workflow. The unchecked items are genuine remaining completion work; the project is not described as fully finished until these quality gates are completed and verified.
+The checked items are implemented in the repository and covered by the current automated workflow where applicable. A successful build is not a substitute for manual browser, accessibility or scientific-content review. The project is not described as fully release-ready until the remaining release-quality work is completed and verified.
