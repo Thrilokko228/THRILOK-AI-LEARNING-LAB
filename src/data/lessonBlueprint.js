@@ -135,6 +135,7 @@ export function getLesson(topicName, category = "Learning path") {
 export const lessonCoverage = {
   totalTopics: 53,
   structuredTopics: 53,
+  dedicatedLessons: 53,
   detailedContentSeeds: Object.keys(detailed).length,
-  note: "All 53 topics have a reusable lesson structure and topic-specific outline. Detailed worked lessons, dedicated visual simulations and Python examples are being authored in stages."
+  note: "All 53 curriculum topics are connected to topic-specific lesson workspaces. Continued refinement focuses on deeper worked examples, verified code outputs, tests and accessibility."
 };
