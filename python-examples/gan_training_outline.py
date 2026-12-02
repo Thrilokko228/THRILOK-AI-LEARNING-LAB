@@ -1,0 +1,17 @@
+import torch
+from torch import nn
+generator=nn.Sequential(nn.Linear(8,32),nn.ReLU(),nn.Linear(32,2))
+discriminator=nn.Sequential(nn.Linear(2,32),nn.LeakyReLU(),nn.Linear(32,1),nn.Sigmoid())
+loss_fn=nn.BCELoss()
+g_opt=torch.optim.Adam(generator.parameters(),lr=0.0002)
+d_opt=torch.optim.Adam(discriminator.parameters(),lr=0.0002)
+real=torch.randn(16,2)
+noise=torch.randn(16,8)
+fake=generator(noise).detach()
+d_loss=loss_fn(discriminator(real),torch.ones(16,1))+loss_fn(discriminator(fake),torch.zeros(16,1))
+d_opt.zero_grad();d_loss.backward();d_opt.step()
+noise=torch.randn(16,8)
+g_loss=loss_fn(discriminator(generator(noise)),torch.ones(16,1))
+g_opt.zero_grad();g_loss.backward();g_opt.step()
+print("D loss:",round(d_loss.item(),4))
+print("G loss:",round(g_loss.item(),4))
