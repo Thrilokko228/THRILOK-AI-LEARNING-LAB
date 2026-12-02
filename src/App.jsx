@@ -16,6 +16,7 @@ import ActivationLesson, { ActivationDemo } from "./components/ActivationLesson.
 import BackpropagationLesson, { BackpropDemo } from "./components/BackpropagationLesson.jsx";
 import CNNLesson, { CNNDemo } from "./components/CNNLesson.jsx";
 import RNNLesson, { RNNDemo } from "./components/RNNLesson.jsx";
+import LSTMLesson, { LSTMDemo } from "./components/LSTMLesson.jsx";
 import { HierarchicalDemo } from "./components/HierarchicalClusteringLesson.jsx";
 import { sigmoid, classifyProbability } from "./algorithms/logisticRegression.js";
 const Icon=({children})=><span className="icon">{children}</span>;
@@ -71,6 +72,8 @@ function App() {
             ? <CNNDemo />
           : topic.name === "Recurrent Neural Networks"
             ? <RNNDemo />
+          : topic.name === "LSTM Networks"
+            ? <LSTMDemo />
           : topic.name === "Self-Attention" || topic.name === "Attention Mechanism"
             ? <Attention />
             : topic.name === "Artificial Neural Networks" || topic.name === "Perceptrons" || topic.name === "Activation Functions"
@@ -98,7 +101,7 @@ function App() {
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
         ))}
       </nav>
-      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : topic.name === "Convolutional Neural Networks" ? <CNNLesson tab={tab} /> : topic.name === "Recurrent Neural Networks" ? <RNNLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
+      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : topic.name === "Convolutional Neural Networks" ? <CNNLesson tab={tab} /> : topic.name === "Recurrent Neural Networks" ? <RNNLesson tab={tab} /> : topic.name === "LSTM Networks" ? <LSTMLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
     </>
   ) : (
     <>
