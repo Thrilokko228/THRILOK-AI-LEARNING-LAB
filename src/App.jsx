@@ -13,6 +13,7 @@ import TSNELesson, { TSNEDemo } from "./components/TSNELesson.jsx";
 import IsolationForestLesson, { IsolationForestDemo } from "./components/IsolationForestLesson.jsx";
 import PerceptronLesson, { PerceptronDemo } from "./components/PerceptronLesson.jsx";
 import ActivationLesson, { ActivationDemo } from "./components/ActivationLesson.jsx";
+import BackpropagationLesson, { BackpropDemo } from "./components/BackpropagationLesson.jsx";
 import { HierarchicalDemo } from "./components/HierarchicalClusteringLesson.jsx";
 import { sigmoid, classifyProbability } from "./algorithms/logisticRegression.js";
 const Icon=({children})=><span className="icon">{children}</span>;
@@ -62,6 +63,8 @@ function App() {
             ? <PerceptronDemo />
           : topic.name === "Activation Functions"
             ? <ActivationDemo />
+          : topic.name === "Backpropagation"
+            ? <BackpropDemo />
           : topic.name === "Self-Attention" || topic.name === "Attention Mechanism"
             ? <Attention />
             : topic.name === "Artificial Neural Networks" || topic.name === "Perceptrons" || topic.name === "Activation Functions"
@@ -89,7 +92,7 @@ function App() {
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
         ))}
       </nav>
-      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
+      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
     </>
   ) : (
     <>
