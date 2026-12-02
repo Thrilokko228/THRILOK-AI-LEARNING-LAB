@@ -54,3 +54,8 @@ GitHub Actions runs the JavaScript test suite (including execution and exact exp
 ## License
 
 MIT
+
+
+## Production deployment
+
+A GitHub Pages workflow is included. Follow [the deployment guide](docs/DEPLOYMENT.md) to enable Pages once and publish the production build. The public URL is not considered live until the deployment workflow succeeds.
