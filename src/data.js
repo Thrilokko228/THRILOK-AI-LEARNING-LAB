@@ -36,6 +36,10 @@ export const descriptions={
 "Transformer Architecture":"Process sequences using attention, feed-forward blocks and positional information.",
 "BERT":"Use a bidirectional Transformer encoder pretrained with masked language modeling.",
 "GPT":"Predict the next token autoregressively using a decoder-only Transformer.",
+"Markov Decision Processes":"Model sequential decisions using states, actions, transition probabilities and rewards.",
+"Q-Learning":"Learn action values from rewards and next-state estimates without requiring an environment model.",
+"Deep Q-Networks":"Use a neural network to approximate Q-values for large or complex state spaces.",
+"Policy Gradients":"Optimize a parameterized action policy directly using gradients of expected reward.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
