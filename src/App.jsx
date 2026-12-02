@@ -8,6 +8,7 @@ import LogisticRegressionLesson from "./components/LogisticRegressionLesson.jsx"
 import KMeansLesson from "./components/KMeansLesson.jsx";
 import HierarchicalClusteringLesson from "./components/HierarchicalClusteringLesson.jsx";
 import DBSCANLesson, { DBSCANDemo } from "./components/DBSCANLesson.jsx";
+import PCALesson, { PCADemo } from "./components/PCALesson.jsx";
 import { HierarchicalDemo } from "./components/HierarchicalClusteringLesson.jsx";
 import { sigmoid, classifyProbability } from "./algorithms/logisticRegression.js";
 const Icon=({children})=><span className="icon">{children}</span>;
@@ -47,6 +48,8 @@ function App() {
             ? <HierarchicalDemo />
           : topic.name === "DBSCAN"
             ? <DBSCANDemo />
+          : topic.name === "PCA"
+            ? <PCADemo />
           : topic.name === "Self-Attention" || topic.name === "Attention Mechanism"
             ? <Attention />
             : topic.name === "Artificial Neural Networks" || topic.name === "Perceptrons" || topic.name === "Activation Functions"
@@ -74,7 +77,7 @@ function App() {
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
         ))}
       </nav>
-      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
+      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
     </>
   ) : (
     <>
