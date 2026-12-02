@@ -2,9 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { getLesson } from "../data/lessonBlueprint.js";
 
 /**
- * Turns the actual lesson explanation into a selectable visual sequence.
- * Every node is sourced from that topic's authored algorithm steps, so the
- * diagram explains the lesson rather than showing unrelated decoration.
+ * Makes the lesson's actual definition, purpose, example and algorithm steps
+ * visible together. The diagram is a teaching aid linked to the selected step.
  */
 export default function VisualExplanation({ topic }) {
   const lesson = useMemo(
@@ -23,13 +22,50 @@ export default function VisualExplanation({ topic }) {
     <section className="visual-explanation" aria-labelledby="visual-explanation-title">
       <div className="visual-explanation-heading">
         <div>
-          <span className="eyebrow">SEE THE IDEA · {topic.category.toUpperCase()}</span>
+          <span className="eyebrow">UNDERSTAND IT VISUALLY · {topic.category.toUpperCase()}</span>
           <h2 id="visual-explanation-title">How {topic.name} works</h2>
-          <p>Follow the real steps of this method. Select a stage to see what happens at that point.</p>
+          <p>First understand the idea, then follow the visual process and experiment with the parameters below.</p>
         </div>
         <span className="visual-step-count">{steps.length} stages</span>
       </div>
 
+      <div className="core-concept-card">
+        <div className="core-concept-copy">
+          <span className="concept-kicker">THE CORE CONCEPT</span>
+          <h3>What does {topic.name} mean?</h3>
+          <p>{lesson.definition}</p>
+        </div>
+        <div className="concept-purpose">
+          <span className="concept-kicker">WHY IT MATTERS</span>
+          <p>{lesson.why}</p>
+        </div>
+        <div className="concept-example">
+          <span className="concept-kicker">SMALL EXAMPLE</span>
+          <p>{lesson.example}</p>
+        </div>
+      </div>
+
+      <div className="visual-model" aria-label={"Visual model of " + topic.name}>
+        <div className="visual-model-node">
+          <span>01 · INPUT</span>
+          <b>Data</b>
+          <small>Features / tokens / state</small>
+        </div>
+        <span className="visual-model-arrow" aria-hidden="true">→</span>
+        <div className="visual-model-node visual-model-active">
+          <span>02 · METHOD</span>
+          <b>{topic.name}</b>
+          <small>{current}</small>
+        </div>
+        <span className="visual-model-arrow" aria-hidden="true">→</span>
+        <div className="visual-model-node">
+          <span>03 · OUTPUT</span>
+          <b>Result</b>
+          <small>Prediction / representation / action</small>
+        </div>
+      </div>
+
+      <div className="visual-flow-label">EXPLORE THE PROCESS · SELECT ANY STAGE</div>
       <div className="visual-flow" aria-label={topic.name + " process diagram"}>
         {steps.map((step, index) => (
           <React.Fragment key={index}>
@@ -56,7 +92,7 @@ export default function VisualExplanation({ topic }) {
         <div className="visual-detail-track"><i style={{ width: progress + "%" }} /></div>
         <h3>{current}</h3>
         <p>{lesson.definition}</p>
-        <p className="visual-detail-hint">Think about the input to this stage, the operation being performed, and the result passed to the next stage.</p>
+        <p className="visual-detail-hint">Follow the input, understand the operation in this stage, and observe how its result is used by the next stage.</p>
         <div className="visual-explanation-actions">
           <button type="button" className="secondary" onClick={() => setActive((value) => Math.max(0, value - 1))} disabled={active === 0}>← Previous</button>
           <button type="button" onClick={() => setActive((value) => Math.min(steps.length - 1, value + 1))} disabled={active === steps.length - 1}>Next stage →</button>
