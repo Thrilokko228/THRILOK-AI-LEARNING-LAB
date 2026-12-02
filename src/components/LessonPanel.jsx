@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { getLesson } from "../data/lessonBlueprint.js";
+import { pythonLessonExamples } from "../data/pythonLessonExamples.js";
 
 function ProcessDiagram({ steps }) {
   const labels = steps.slice(0, 4);
@@ -13,6 +14,7 @@ function ProcessDiagram({ steps }) {
 
 export default function LessonPanel({ topic, tab }) {
   const lesson = useMemo(() => getLesson(topic.name, topic.category), [topic.name, topic.category]);
+  const pythonExample = pythonLessonExamples[topic.name];
   const [answer, setAnswer] = useState(null);
   const [revealed, setRevealed] = useState(false);
   if (tab === "Visualize") return null;
@@ -36,11 +38,11 @@ export default function LessonPanel({ topic, tab }) {
     </>}
     {tab === "Python Code" && <>
       <div className="lesson-block"><h3>Implementation roadmap</h3><p>Start with a tiny dataset, implement the main steps in plain Python, inspect intermediate values, then compare your result with a trusted library implementation.</p><ol><li>Import only the libraries needed.</li><li>Create a small, understandable dataset.</li><li>Implement or call the algorithm.</li><li>Print intermediate values and final output.</li><li>Test one normal case and one edge case.</li></ol></div>
-      <div className="lesson-block"><h3>Code example</h3><pre>{`# ${lesson.title}\n# A topic-specific from-scratch implementation\n# and expected output are being added to this lesson.\n\nprint("First understand the inputs and outputs.")`}</pre></div>
+      <div className="lesson-block"><h3>Runnable Python demonstration</h3><p>{pythonExample?.note || "A small numerical demonstration of the core calculation."}</p><pre>{pythonExample?.code || "# Example is being prepared for this topic."}</pre><h3>Expected output</h3><pre>{pythonExample?.output || "Output not yet verified."}</pre><p className="hint">These are small teaching demonstrations, not full production training pipelines. Copy the code into a Python 3 file and run it. Compare your result with the expected output.</p></div>
     </>}
     {tab === "Practice" && <>
       <div className="lesson-block"><h3>Quick knowledge check</h3><p>{lesson.quiz.q}</p><div className="lesson-choices">{lesson.quiz.options.map((option,i)=><button key={i} className={answer===i?"selected":""} onClick={()=>{setAnswer(i);setRevealed(false)}}>{String.fromCharCode(65+i)}. {option}</button>)}</div><button className="lesson-check" disabled={answer===null} onClick={()=>setRevealed(true)}>Check answer</button>{revealed&&<p className={answer===lesson.quiz.answer?"quiz-correct":"quiz-incorrect"}>{answer===lesson.quiz.answer?"Correct! ":"Not quite. "}{lesson.quiz.explain}</p>}</div>
-      <div className="lesson-block"><h3>Practice task</h3><p>Write a short explanation of {lesson.title}, list its inputs and outputs, and give one real-world problem where it could be useful. Then identify one limitation.</p></div>
+      <div className="lesson-block"><h3>Practice task</h3><p>Reproduce the Python demonstration for {lesson.title}. Change at least one input or parameter, predict the output before running it, then explain why the result changed.</p><ol><li>Write down the inputs and expected output.</li><li>Change one value while keeping the others fixed.</li><li>Run the code and compare the actual result with your prediction.</li><li>Explain one assumption and one limitation of this miniature example.</li></ol></div>
       <div className="lesson-block"><h3>Interview question</h3><p>{lesson.interview}</p></div>
     </>}
   </section>;
