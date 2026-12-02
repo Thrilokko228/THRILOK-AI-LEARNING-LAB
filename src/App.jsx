@@ -155,7 +155,7 @@ function App() {
       <div className="stats">
         <div><b>{allTopics.length}</b><small>LEARNING TOPICS</small></div>
         <div><b>6</b><small>LEARNING PATHS</small></div>
-        <div><b>28</b><small>TOPIC WORKSPACES</small></div>
+        <div><b>53</b><small>TOPIC WORKSPACES</small></div>
         <div><b>∞</b><small>ROOM TO EXPLORE</small></div>
       </div>
       <section id="curriculum">
