@@ -22,6 +22,7 @@ import AutoencoderLesson, { AutoencoderDemo } from "./components/AutoencoderLess
 import VAELesson, { VAEDemo } from "./components/VAELesson.jsx";
 import GANLesson, { GANDemo } from "./components/GANLesson.jsx";
 import DiffusionLesson, { DiffusionDemo } from "./components/DiffusionLesson.jsx";
+import NLPLesson, { NLPDemo, isNLPTopic } from "./components/NLPLesson.jsx";
 import { HierarchicalDemo } from "./components/HierarchicalClusteringLesson.jsx";
 import { sigmoid, classifyProbability } from "./algorithms/logisticRegression.js";
 const Icon=({children})=><span className="icon">{children}</span>;
@@ -89,6 +90,8 @@ function App() {
             ? <GANDemo />
           : topic.name === "Diffusion Models"
             ? <DiffusionDemo />
+          : isNLPTopic(topic.name)
+            ? <NLPDemo topic={topic.name} />
           : topic.name === "Self-Attention" || topic.name === "Attention Mechanism"
             ? <Attention />
             : topic.name === "Artificial Neural Networks" || topic.name === "Perceptrons" || topic.name === "Activation Functions"
@@ -116,7 +119,7 @@ function App() {
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
         ))}
       </nav>
-      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : topic.name === "Convolutional Neural Networks" ? <CNNLesson tab={tab} /> : topic.name === "Recurrent Neural Networks" ? <RNNLesson tab={tab} /> : topic.name === "LSTM Networks" ? <LSTMLesson tab={tab} /> : topic.name === "GRU Networks" ? <GRULesson tab={tab} /> : topic.name === "Autoencoders" ? <AutoencoderLesson tab={tab} /> : topic.name === "Variational Autoencoders" ? <VAELesson tab={tab} /> : topic.name === "Generative Adversarial Networks" ? <GANLesson tab={tab} /> : topic.name === "Diffusion Models" ? <DiffusionLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
+      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : topic.name === "Convolutional Neural Networks" ? <CNNLesson tab={tab} /> : topic.name === "Recurrent Neural Networks" ? <RNNLesson tab={tab} /> : topic.name === "LSTM Networks" ? <LSTMLesson tab={tab} /> : topic.name === "GRU Networks" ? <GRULesson tab={tab} /> : topic.name === "Autoencoders" ? <AutoencoderLesson tab={tab} /> : topic.name === "Variational Autoencoders" ? <VAELesson tab={tab} /> : topic.name === "Generative Adversarial Networks" ? <GANLesson tab={tab} /> : topic.name === "Diffusion Models" ? <DiffusionLesson tab={tab} /> : isNLPTopic(topic.name) ? <NLPLesson topic={topic} tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
     </>
   ) : (
     <>
