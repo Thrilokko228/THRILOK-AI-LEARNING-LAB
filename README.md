@@ -8,12 +8,12 @@ A lightweight, browser-based AI learning platform for Machine Learning, Deep Lea
 - Topic workspaces: Visualize, Concepts, Mathematics, Python Code and Practice.
 - A shared lesson framework with definitions, purpose, algorithm steps, conceptual process maps, formula/symbol areas, examples, knowledge checks and interview prompts.
 - Interactive Linear Regression / Gradient Descent playground with live MSE, slope, intercept, learning-rate control and single-step updates.
-- K-Means clustering playground, illustrative attention-weight explorer and live single-neuron calculator.
-- Python examples and algorithm unit tests for selected topics.
+- Interactive K-Means and Hierarchical Clustering playgrounds, a step-by-step DBSCAN density explorer, illustrative attention-weight explorer and live single-neuron calculator.
+- From-scratch Python examples and automated algorithm tests for selected topics, including Linear Regression, Logistic Regression, K-Means, Hierarchical Clustering and DBSCAN.
 
 ## Lesson coverage status
 
-Every curriculum topic now has a structured lesson outline. Six foundational topics currently have more detailed topic-specific content seeds: Linear Regression, Logistic Regression, K-Means Clustering, Gradient Descent, Artificial Neural Networks and Self-Attention.
+Every curriculum topic now has a structured lesson outline. Dedicated detailed lessons and interactive modules are available for Linear Regression, Logistic Regression, K-Means Clustering, Hierarchical Clustering and DBSCAN, alongside selected topic-specific content seeds for Gradient Descent, Artificial Neural Networks and Self-Attention.
 
 **Important:** A structured outline is not the same as a fully completed lesson. Dedicated interactive simulations, complete mathematical derivations, from-scratch Python implementations, verified expected outputs and expanded quizzes are still being developed topic by topic. The interface labels outline and detailed-seed states rather than claiming all 53 lessons are complete.
 
