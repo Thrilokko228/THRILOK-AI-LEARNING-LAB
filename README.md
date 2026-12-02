@@ -13,9 +13,9 @@ A lightweight, browser-based AI learning platform for Machine Learning, Deep Lea
 
 ## Lesson coverage status
 
-Every curriculum topic now has a structured lesson outline. All 53 curriculum topics now have topic-specific lesson workspaces across Machine Learning, Deep Learning, NLP & Transformers, Generative AI, Reinforcement Learning and Applied AI. Each workspace includes topic-specific concepts, mathematical foundations, Python starting points, practice and an interactive teaching visualization. Some visualizations are simplified educational simulations rather than production model implementations; limitations are stated in the lessons.
+All 53 curriculum topics have topic-specific lesson workspaces. Each topic now has an authored equation, defined symbols and a small numerical worked example in addition to its concept notes, Python learning path, practice and interactive teaching visualization. Six core lessons also have expanded detailed content seeds. Some visualizations are simplified educational simulations rather than production model implementations; limitations are stated in the lessons.
 
-**Important:** A structured outline is not the same as a fully completed lesson. The platform is now populated across the full 53-topic curriculum. Further quality work remains: deeper worked numerical examples, expected outputs for every code sample, additional algorithm-level tests and accessibility review. The project does not claim every lesson is a production-grade model implementation. The interface labels outline and detailed-seed states rather than claiming all 53 lessons are complete.
+**Completion status:** The full curriculum is connected and all 53 topics have topic-specific numerical examples. This is not yet a claim that every lesson is production-finished: deeper digit-by-digit derivations, verified outputs for every code sample, additional edge-case tests and accessibility review remain. The project does not claim every lesson is a production-grade model implementation. Lesson status labels distinguish detailed content seeds from worked-example coverage.
 
 See [docs/LESSON_SYSTEM.md](docs/LESSON_SYSTEM.md) for the lesson standard and rollout plan.
 
@@ -38,7 +38,7 @@ npm run build
 npm run preview
 ```
 
-GitHub Actions runs the test suite and production build on pushes and pull requests.
+GitHub Actions runs the JavaScript test suite, syntax-checks all Python examples, executes standard-library-only Python examples, and builds the production app on pushes and pull requests.
 
 ## Principles
 
