@@ -41,3 +41,5 @@
 /* Hierarchical clustering visualizer */
 .experiment select{display:block;width:100%;margin-top:10px;padding:10px;background:#101f31;color:#dce9f7;border:1px solid #35516a;border-radius:7px}
 .experiment h3{font:600 14px 'Space Grotesk';color:#dce9f7;margin:22px 0 5px}
+
+.topic-progress-row{max-width:950px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;color:#9fb1c6;font-size:12px}.progress-overview{border:1px solid #2a4057;background:#0e1929;border-radius:10px;padding:18px;margin:18px 0 45px}.progress-overview-head{display:flex;justify-content:space-between;gap:12px;color:#dce9f7;font:12px "Space Grotesk";margin-bottom:12px}.progress-overview-head span{color:#69d8e7;font-family:"DM Mono"}.progress-track{height:10px;border-radius:10px;background:#1b2c40;overflow:hidden}.progress-track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#347fa9,#61d8e7);transition:width .25s}.progress-overview p{color:#8194ac;font-size:11px;line-height:1.7;margin:10px 0 0}@media(max-width:760px){.topic-progress-row{align-items:flex-start;flex-direction:column}}
