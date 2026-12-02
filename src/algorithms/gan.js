@@ -1,0 +1,2 @@
+const sigmoid=x=>1/(1+Math.exp(-Math.max(-40,Math.min(40,x))));
+export function ganMetrics({real=1,fake=0,weight=2,bias=0}={}){if([real,fake,weight,bias].some(v=>!Number.isFinite(v)))throw new Error("GAN inputs must be finite.");const realScore=sigmoid(weight*real+bias),fakeScore=sigmoid(weight*fake+bias),eps=1e-12;const discriminatorLoss=-Math.log(Math.max(eps,realScore))-Math.log(Math.max(eps,1-fakeScore));const generatorLoss=-Math.log(Math.max(eps,fakeScore));return {realScore,fakeScore,discriminatorLoss,generatorLoss};}
