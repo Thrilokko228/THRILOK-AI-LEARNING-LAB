@@ -24,6 +24,7 @@ export const descriptions={
 "LSTM Networks":"Use forget, input and output gates to control information stored in recurrent cell memory.",
 "GRU Networks":"Use reset and update gates to control how recurrent hidden states are combined.",
 "Autoencoders":"Compress inputs into a latent code and learn to reconstruct the original data.",
+"Variational Autoencoders":"Learn a probabilistic latent space using reparameterized sampling and KL regularization.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
