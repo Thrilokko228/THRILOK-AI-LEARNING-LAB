@@ -20,7 +20,7 @@ export default function LessonPanel({ topic, tab }) {
   return <section className="lesson-panel">
     <div className="lesson-panel-heading">
       <div><span className="eyebrow">LESSON GUIDE · {lesson.category.toUpperCase()}</span><h2>{lesson.title}</h2></div>
-      <span className={"lesson-state " + (lesson.status === "content-seed" ? "seed" : "outline")}>{lesson.status === "content-seed" ? "DETAILED CONTENT SEED" : "STRUCTURED OUTLINE"}</span>
+      <span className={"lesson-state " + (lesson.status !== "outline" ? "seed" : "outline")}>{lesson.status === "content-seed" ? "DETAILED CONTENT SEED" : lesson.status === "worked-example" ? "WORKED EXAMPLE ADDED" : "STRUCTURED OUTLINE"}</span>
     </div>
     {tab === "Concepts" && <>
       <div className="lesson-block"><h3>01 · Simple definition</h3><p>{lesson.definition}</p></div>
@@ -32,7 +32,7 @@ export default function LessonPanel({ topic, tab }) {
     {tab === "Mathematics" && <>
       <div className="lesson-block"><h3>Mathematical idea</h3><div className="lesson-equation">{lesson.formula}</div><p>{lesson.symbols}</p></div>
       <div className="lesson-block"><h3>How to study the equation</h3><ol><li>Identify the input values and model parameters.</li><li>Substitute a small numerical example.</li><li>Calculate each operation in order.</li><li>Interpret what the result means for the original problem.</li><li>Check assumptions, units and edge cases.</li></ol></div>
-      <p className="hint">The formula and symbol notes are topic-specific where authored. A complete digit-by-digit derivation is part of the detailed lesson rollout.</p>
+      <p className="hint">Use the worked example above to substitute values one operation at a time. Check the assumptions and interpretation before applying the equation to real data.</p>
     </>}
     {tab === "Python Code" && <>
       <div className="lesson-block"><h3>Implementation roadmap</h3><p>Start with a tiny dataset, implement the main steps in plain Python, inspect intermediate values, then compare your result with a trusted library implementation.</p><ol><li>Import only the libraries needed.</li><li>Create a small, understandable dataset.</li><li>Implement or call the algorithm.</li><li>Print intermediate values and final output.</li><li>Test one normal case and one edge case.</li></ol></div>
