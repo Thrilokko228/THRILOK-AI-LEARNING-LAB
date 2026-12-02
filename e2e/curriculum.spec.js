@@ -42,7 +42,7 @@ test("home and a lesson have no serious or critical automated accessibility viol
   await page.goto("/");
   const home = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(home.violations.filter((item) => ["serious", "critical"].includes(item.impact))).toEqual([]);
-  await page.locator(".topic-card").filter({ hasText: "Linear Regression" }).click();
+  await page.locator(".topic-card").filter({ hasText: "Linear Regression" }).first().click();
   const lesson = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(lesson.violations.filter((item) => ["serious", "critical"].includes(item.impact))).toEqual([]);
 });
