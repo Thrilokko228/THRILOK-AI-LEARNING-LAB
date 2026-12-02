@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {pca} from "../src/algorithms/pca.js";
+const data=[[2,1],[3,2],[4,2],[5,4],[6,4],[7,5],[3,1],[6,5]];
+test("PCA centers each feature",()=>{const r=pca(data,2);for(let j=0;j<2;j++){const mean=r.projected.reduce((s,row)=>s+row[j],0)/r.projected.length;assert.ok(Math.abs(mean)<1e-10);}});
+test("PCA eigenvalues are sorted descending",()=>{const r=pca(data,2);assert.ok(r.eigenvalues[0]>=r.eigenvalues[1]);});
+test("explained variance ratios sum to one when all components are kept",()=>{const r=pca(data,2);assert.ok(Math.abs(r.explainedVariance.reduce((a,b)=>a+b,0)-1)<1e-10);});
+test("projection reduces feature count",()=>{const r=pca(data,1);assert.equal(r.projected.length,data.length);assert.equal(r.projected[0].length,1);});
+test("principal direction captures most variance",()=>{const r=pca(data,1);assert.ok(r.explainedVariance[0]>.9);});
+test("rejects invalid dimensions and component counts",()=>{assert.throws(()=>pca([[1,2],[2]],1),/equal dimensions/);assert.throws(()=>pca([[1,2],[2,3]],3),/Component count/);assert.throws(()=>pca([[1,2],[2,3]],0),/Component count/);assert.throws(()=>pca([[1,2]]),/at least two/);});
