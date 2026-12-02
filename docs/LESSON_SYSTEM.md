@@ -17,8 +17,8 @@ Every one of the 53 curriculum topics uses the same learning contract:
 ## Current implementation status
 
 - All 53 topics have a structured lesson record and a reusable lesson UI.
-- Dedicated detailed lessons and interactive modules are implemented for Linear Regression, Logistic Regression, K-Means Clustering, Hierarchical Clustering and DBSCAN. Additional topic-specific content seeds exist for Gradient Descent, Artificial Neural Networks and Self-Attention.
-- Existing browser demos include Linear Regression / Gradient Descent, K-Means, Hierarchical Clustering with a dendrogram, DBSCAN with an inspectable point-by-point trace, an illustrative attention-weight explorer and a single-neuron calculator.
+- Dedicated detailed lessons and interactive modules are implemented for Linear Regression, Logistic Regression, K-Means Clustering, Hierarchical Clustering, DBSCAN and PCA. Additional topic-specific content seeds exist for Gradient Descent, Artificial Neural Networks and Self-Attention.
+- Existing browser demos include Linear Regression / Gradient Descent, K-Means, Hierarchical Clustering with a dendrogram, DBSCAN with an inspectable point-by-point trace, PCA with explained-variance projection, an illustrative attention-weight explorer and a single-neuron calculator.
 - The attention-weight explorer is explicitly illustrative; it is not claiming to expose attention weights from a trained language model.
 - Other topics still show a structured outline and are not marked as fully completed. Dedicated modules are added in curriculum order; a topic is only counted as complete when it meets the completion rule below.
 
