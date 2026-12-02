@@ -10,6 +10,8 @@ export default defineConfig({
   projects: [
     { name: "chromium-desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "chromium-mobile", use: { ...devices["Pixel 7"] } },
+    { name: "firefox-desktop", use: { browserName: "firefox", viewport: { width: 1280, height: 720 } } },
+    { name: "webkit-desktop", use: { browserName: "webkit", viewport: { width: 1280, height: 720 } } },
   ],
   webServer: {
     command: "npm run dev -- --host 127.0.0.1",

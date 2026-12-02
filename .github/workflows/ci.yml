@@ -20,7 +20,7 @@ jobs:
           python-version: "3.11"
       - run: npm install
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
       - run: python scripts/verify_python_examples.py
       - run: npm run build

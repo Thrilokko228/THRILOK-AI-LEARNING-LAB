@@ -12,12 +12,15 @@
 - [x] Interactive, keyboard-operable process diagrams for the shared lesson framework
 - [x] Local-browser progress tracking and curriculum completion percentage
 - [x] Keyboard focus visibility, skip navigation and reduced-motion styling
+- [x] Playwright browser checks: all 53 topics on desktop Chromium, representative mobile Chromium, Firefox and WebKit smoke coverage
+- [x] Axe WCAG 2.1 A/AA scans of the home and a lesson page with no serious or critical violations
 - [x] JavaScript tests, Python verification and Vite production build in GitHub Actions
 
 ## Remaining release-quality work
 - [ ] Expand all topics into full beginner-friendly mathematical derivations with intermediate calculations and assumptions
 - [ ] Add assistive-technology testing with screen readers and keyboard-only workflows
-- [ ] Add responsive visual regression and cross-browser testing on real browsers/devices
+- [ ] Add visual regression snapshots and broaden real-device coverage beyond Chromium mobile
+- [ ] Complete manual keyboard-only and screen-reader testing
 - [ ] Review every topic-specific playground for scientific fidelity, edge cases and limitations
 - [ ] Add a hosted production deployment and verify its public URL
 
