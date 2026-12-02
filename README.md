@@ -13,9 +13,9 @@ A lightweight, browser-based AI learning platform for Machine Learning, Deep Lea
 
 ## Lesson coverage status
 
-Every curriculum topic now has a structured lesson outline. Dedicated lesson workspaces now cover 28 of the 53 topics: the implemented Machine Learning modules through Isolation Forest; Perceptrons, Backpropagation, Activation Functions, CNNs, RNNs, LSTMs, GRUs, Autoencoders, VAEs, GANs and Diffusion Models; plus Text Preprocessing, Word Embeddings, Word2Vec, GloVe, FastText, Attention, Transformers, BERT and GPT. The remaining topics are still in progress.
+Every curriculum topic now has a structured lesson outline. All 53 curriculum topics now have topic-specific lesson workspaces across Machine Learning, Deep Learning, NLP & Transformers, Generative AI, Reinforcement Learning and Applied AI. Each workspace includes topic-specific concepts, mathematical foundations, Python starting points, practice and an interactive teaching visualization. Some visualizations are simplified educational simulations rather than production model implementations; limitations are stated in the lessons.
 
-**Important:** A structured outline is not the same as a fully completed lesson. The remaining 25 topics still need their full topic-specific simulations, derivations, Python implementations, verified outputs and expanded practice. Some implemented lessons use simplified teaching models; their limitations are stated in the lesson. The interface labels outline and detailed-seed states rather than claiming all 53 lessons are complete.
+**Important:** A structured outline is not the same as a fully completed lesson. The platform is now populated across the full 53-topic curriculum. Further quality work remains: deeper worked numerical examples, expected outputs for every code sample, additional algorithm-level tests and accessibility review. The project does not claim every lesson is a production-grade model implementation. The interface labels outline and detailed-seed states rather than claiming all 53 lessons are complete.
 
 See [docs/LESSON_SYSTEM.md](docs/LESSON_SYSTEM.md) for the lesson standard and rollout plan.
 
