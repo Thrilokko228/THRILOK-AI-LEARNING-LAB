@@ -6,7 +6,10 @@ A lightweight, browser-based AI learning platform for Machine Learning, Deep Lea
 
 - **53 topics** across six learning paths.
 - Topic workspaces: Visualize, Concepts, Mathematics, Python Code and Practice, including three-question assessments with feedback and scoring.
-- A shared lesson framework with definitions, purpose, algorithm steps, conceptual process maps, formula/symbol areas, examples, knowledge checks and interview prompts.
+- A shared lesson framework with definitions, purpose, algorithm steps, topic-specific equations, symbol definitions, numerical examples, Python demonstrations and interview prompts.
+- Three-question scored assessments for every curriculum topic, with per-answer explanations and retry support.
+- Interactive, keyboard-operable lesson workflow diagrams with selectable stages, previous/next controls and progress indicators.
+- Browser-local learning progress tracking, visible completion percentage, keyboard focus styling, skip navigation and reduced-motion support.
 - Interactive Linear Regression / Gradient Descent playground with live MSE, slope, intercept, learning-rate control and single-step updates.
 - Interactive playgrounds for regression, classification, polynomial features, regularization, tree impurity, ensembles, SVM margins, KNN, Naive Bayes, clustering, PCA/t-SNE, anomaly detection, neural networks, CNN filters, RNN/LSTM/GRU state, autoencoders, VAEs, GANs, diffusion, NLP, Transformers, RAG, vector search, reinforcement learning and applied AI.
 - From-scratch Python examples and automated algorithm tests for the implemented algorithms, including regression, clustering, dimensionality reduction, anomaly detection, neural networks, convolution, recurrent cells, autoencoders, VAEs, GANs, diffusion and NLP utilities.
@@ -38,7 +41,7 @@ npm run build
 npm run preview
 ```
 
-GitHub Actions runs the JavaScript test suite, syntax-checks all Python examples, executes standard-library-only Python examples, and builds the production app on pushes and pull requests.
+GitHub Actions runs the JavaScript test suite (including execution and exact expected-output checks for all 53 in-app Python demonstrations), syntax-checks all standalone Python example files, executes standard-library-only standalone examples, and builds the production app on pushes and pull requests.
 
 ## Principles
 
