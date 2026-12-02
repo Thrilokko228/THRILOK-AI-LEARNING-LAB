@@ -4,6 +4,7 @@
 - [x] React + Vite application with six learning paths and all 53 curriculum topics
 - [x] Topic-specific lesson workspaces and browser-based interactive playgrounds
 - [x] Topic-specific definitions, purpose, steps, formulas, symbol notes and numerical examples
+- [x] Shared numerical walkthrough on all 53 Mathematics tabs, including equation, symbols, substitution example and verified Python cross-check
 - [x] One Python demonstration with expected output for every curriculum topic
 - [x] Automated execution and exact expected-output checks for all 53 in-app Python demonstrations
 - [x] Standalone Python examples syntax validation and standard-library execution in CI

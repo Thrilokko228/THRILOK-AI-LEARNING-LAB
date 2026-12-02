@@ -5,7 +5,7 @@ A lightweight, browser-based AI learning platform for Machine Learning, Deep Lea
 ## Curriculum
 
 - **53 topics** across six learning paths.
-- Topic workspaces: Visualize, Concepts, Mathematics, Python Code and Practice, including three-question assessments with feedback and scoring.
+- Topic workspaces: Visualize, Concepts, Mathematics, Python Code and Practice, including three-question assessments with feedback and scoring, plus a numerical mathematics walkthrough with a verified Python cross-check.
 - A shared lesson framework with definitions, purpose, algorithm steps, topic-specific equations, symbol definitions, numerical examples, Python demonstrations and interview prompts.
 - Three-question scored assessments for every curriculum topic, with per-answer explanations and retry support.
 - Interactive, keyboard-operable lesson workflow diagrams with selectable stages, previous/next controls and progress indicators.
