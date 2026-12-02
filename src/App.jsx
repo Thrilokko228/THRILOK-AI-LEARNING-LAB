@@ -1,4 +1,5 @@
-import React,{useMemo,useState} from "react";
+import React,{useEffect,useMemo,useState} from "react";
+import { readProgress, toggleProgress, getProgressSummary } from "./utils/progress.js";
 import {tracks,allTopics,descriptions,pythonExamples} from "./data";
 import {gradientStep} from "./algorithms/linearRegression.js";
 import {kMeans, assignClusters, updateCentroids} from "./algorithms/kmeans.js";
@@ -42,6 +43,16 @@ function App() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState(null);
   const [tab, setTab] = useState("Visualize");
+  const [completedTopics, setCompletedTopics] = useState(() => readProgress());
+  const progress = getProgressSummary(completedTopics, allTopics.length);
+
+  useEffect(() => {
+    try { window.localStorage.setItem("thrilok-ai-learning-lab-progress", JSON.stringify(completedTopics)); } catch { /* Progress remains available for this session if storage is blocked. */ }
+  }, [completedTopics]);
+
+  function markTopicComplete(name) {
+    setCompletedTopics((current) => toggleProgress(current, name));
+  }
 
   const visible = useMemo(
     () => allTopics.filter((item) =>
@@ -134,6 +145,7 @@ function App() {
         <h1>{topic.name}</h1>
         <p>{descriptions[topic.name] || "Explore the intuition, mathematical foundations, implementation patterns and practical uses of this topic."}</p>
       </section>
+      <div className="topic-progress-row"><span>{completedTopics.includes(topic.name) ? "✓ Lesson completed" : "Track your learning"}</span><button className="lesson-check" onClick={() => markTopicComplete(topic.name)}>{completedTopics.includes(topic.name) ? "Mark as in progress" : "Mark lesson complete"}</button></div>
       <nav className="tabs">
         {["Visualize", "Concepts", "Mathematics", "Python Code", "Practice"].map((name) => (
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
@@ -156,8 +168,9 @@ function App() {
         <div><b>{allTopics.length}</b><small>LEARNING TOPICS</small></div>
         <div><b>6</b><small>LEARNING PATHS</small></div>
         <div><b>53</b><small>TOPIC WORKSPACES</small></div>
-        <div><b>∞</b><small>ROOM TO EXPLORE</small></div>
+        <div><b>{progress.percent}%</b><small>CURRICULUM COMPLETED</small></div>
       </div>
+      <section className="progress-overview" aria-label="Learning progress"><div className="progress-overview-head"><b>Your learning progress</b><span>{progress.completed} / {allTopics.length} topics</span></div><div className="progress-track" role="progressbar" aria-valuenow={progress.completed} aria-valuemin="0" aria-valuemax={allTopics.length} aria-label="Completed curriculum topics"><i style={{width: progress.percent + "%"}} /></div><p>Completed lessons are saved in this browser. You can mark a lesson complete or return it to in progress at any time.</p></section>
       <section id="curriculum">
         <div className="section-head">
           <div><span className="eyebrow">THE CURRICULUM</span><h2>Choose your next concept</h2><p>Start anywhere. Build understanding step by step.</p></div>
@@ -176,7 +189,7 @@ function App() {
               <span className="card-category">{item.category}</span>
               <h3>{item.name}</h3>
               <p>{descriptions[item.name] || "Explore the concept, mathematics, algorithms and practical applications."}</p>
-              <span className="card-link">Open lesson ↗</span>
+              <span className="card-link">{completedTopics.includes(item.name) ? "✓ Completed · Review lesson ↗" : "Open lesson ↗"}</span>
             </button>
           ))}
         </div>
