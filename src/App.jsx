@@ -222,7 +222,7 @@ function App() {
             <span>{track.icon}</span> {track.name}<small>{track.topics.length}</small>
           </button>
         ))}
-        <div className="side-note"><b>Learn by doing</b><p>Explore concepts, experiment with parameters, and connect the math to code.</p></div>
+        <div className="side-note"><b>Understand the concept</b><p>See the core idea, follow its visual steps, then test it in the interactive playground.</p></div>
       </aside>
       <main id="main-content" tabIndex={-1}>
         {topicPage}
