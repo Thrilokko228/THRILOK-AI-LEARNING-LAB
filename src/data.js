@@ -26,6 +26,7 @@ export const descriptions={
 "Autoencoders":"Compress inputs into a latent code and learn to reconstruct the original data.",
 "Variational Autoencoders":"Learn a probabilistic latent space using reparameterized sampling and KL regularization.",
 "Generative Adversarial Networks":"Train a generator and discriminator in an adversarial game to create realistic synthetic samples.",
+"Diffusion Models":"Generate data by learning to reverse a gradual noise-adding process.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
