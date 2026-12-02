@@ -1,20 +1,27 @@
-# GitHub Pages deployment
+# Production deployment
 
-The repository includes a production build workflow at `.github/workflows/deploy.yml`.
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`. It builds the Vite app and publishes the `dist` folder to GitHub Pages. The Vite base path is configured for this repository.
 
-## One-time repository setting
+## One-time repository setup
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Save the setting.
-4. Open **Actions → Deploy to GitHub Pages** and run the workflow, or push a commit to `main` after enabling Pages.
+The workflow cannot create the Pages site with the current repository token permissions. GitHub currently reports that no Pages site is configured. A repository owner or administrator must enable it once:
 
-The workflow builds the Vite app with the repository subpath and publishes the `dist` directory. The expected project URL is:
+1. Open the repository on GitHub.
+2. Select **Settings**.
+3. Open **Pages** in the left navigation.
+4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+5. Save the setting if GitHub shows a Save button.
+
+## Publish
+
+1. Open the repository's **Actions** tab.
+2. Select **Deploy to GitHub Pages**.
+3. Choose **Run workflow** on the `main` branch.
+
+The workflow then configures, builds and deploys the site. Wait until both the build and deploy jobs show success before sharing the site URL.
+
+Expected project URL after a successful deployment:
 
 `https://thrilokko228.github.io/THRILOK-AI-LEARNING-LAB/`
 
-That URL is only live after GitHub Pages is enabled and the deployment workflow completes successfully. A successful CI build alone does not prove the public site is deployed.
-
-## Local development
-
-Run `npm install`, then `npm run dev`. The Vite base path is `/` locally and the repository subpath only in GitHub Actions builds.
+This URL is not live or verified until the deployment workflow succeeds. The normal build-and-test workflow is separate and can pass while Pages is not enabled.
