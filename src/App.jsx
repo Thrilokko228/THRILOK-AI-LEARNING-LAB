@@ -27,6 +27,8 @@ import RLLesson, { RLDemo, isRLTopic } from "./components/RLLesson.jsx";
 import AppliedLesson, { AppliedDemo, isAppliedTopic } from "./components/AppliedLesson.jsx";
 import AdvancedMLLesson, { AdvancedMLDemo, isAdvancedMLTopic } from "./components/AdvancedMLLesson.jsx";
 import GenAILesson, { GenAIDemo, isGenAITopic } from "./components/GenAILesson.jsx";
+import GradientDescentLesson from "./components/GradientDescentLesson.jsx";
+import ANNLesson, { ANNDemo } from "./components/ANNLesson.jsx";
 import { HierarchicalDemo } from "./components/HierarchicalClusteringLesson.jsx";
 import { sigmoid, classifyProbability } from "./algorithms/logisticRegression.js";
 const Icon=({children})=><span className="icon">{children}</span>;
@@ -80,6 +82,8 @@ function App() {
             ? <ActivationDemo />
           : topic.name === "Backpropagation"
             ? <BackpropDemo />
+          : topic.name === "Artificial Neural Networks"
+            ? <ANNDemo />
           : topic.name === "Convolutional Neural Networks"
             ? <CNNDemo />
           : topic.name === "Recurrent Neural Networks"
@@ -135,7 +139,7 @@ function App() {
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
         ))}
       </nav>
-      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : topic.name === "Convolutional Neural Networks" ? <CNNLesson tab={tab} /> : topic.name === "Recurrent Neural Networks" ? <RNNLesson tab={tab} /> : topic.name === "LSTM Networks" ? <LSTMLesson tab={tab} /> : topic.name === "GRU Networks" ? <GRULesson tab={tab} /> : topic.name === "Autoencoders" ? <AutoencoderLesson tab={tab} /> : topic.name === "Variational Autoencoders" ? <VAELesson tab={tab} /> : topic.name === "Generative Adversarial Networks" ? <GANLesson tab={tab} /> : topic.name === "Diffusion Models" ? <DiffusionLesson tab={tab} /> : isNLPTopic(topic.name) ? <NLPLesson topic={topic} tab={tab} /> : isRLTopic(topic.name) ? <RLLesson topic={topic} tab={tab} /> : isAppliedTopic(topic.name) ? <AppliedLesson topic={topic} tab={tab} /> : isAdvancedMLTopic(topic.name) ? <AdvancedMLLesson topic={topic} tab={tab} /> : isGenAITopic(topic.name) ? <GenAILesson topic={topic} tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
+      {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : topic.name === "Convolutional Neural Networks" ? <CNNLesson tab={tab} /> : topic.name === "Recurrent Neural Networks" ? <RNNLesson tab={tab} /> : topic.name === "LSTM Networks" ? <LSTMLesson tab={tab} /> : topic.name === "GRU Networks" ? <GRULesson tab={tab} /> : topic.name === "Autoencoders" ? <AutoencoderLesson tab={tab} /> : topic.name === "Variational Autoencoders" ? <VAELesson tab={tab} /> : topic.name === "Generative Adversarial Networks" ? <GANLesson tab={tab} /> : topic.name === "Diffusion Models" ? <DiffusionLesson tab={tab} /> : isNLPTopic(topic.name) ? <NLPLesson topic={topic} tab={tab} /> : isRLTopic(topic.name) ? <RLLesson topic={topic} tab={tab} /> : isAppliedTopic(topic.name) ? <AppliedLesson topic={topic} tab={tab} /> : isAdvancedMLTopic(topic.name) ? <AdvancedMLLesson topic={topic} tab={tab} /> : isGenAITopic(topic.name) ? <GenAILesson topic={topic} tab={tab} /> : topic.name === "Gradient Descent" ? <GradientDescentLesson tab={tab} /> : topic.name === "Artificial Neural Networks" ? <ANNLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
     </>
   ) : (
     <>
