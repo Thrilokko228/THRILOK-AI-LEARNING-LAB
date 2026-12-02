@@ -8,6 +8,7 @@ test("curriculum contains the expected 53 topics across six tracks", () => {
   assert.equal(allTopics.length, 53);
   assert.equal(lessonCoverage.totalTopics, 53);
   assert.equal(lessonCoverage.dedicatedLessons, 53);
+  assert.equal(lessonCoverage.detailedContentSeeds, 53);
 });
 
 test("every curriculum topic has the complete lesson section structure", () => {
