@@ -4,6 +4,7 @@ import {tracks,allTopics,descriptions,pythonExamples} from "./data";
 import {gradientStep} from "./algorithms/linearRegression.js";
 import {kMeans, assignClusters, updateCentroids} from "./algorithms/kmeans.js";
 import LessonPanel from "./components/LessonPanel.jsx";
+import QuizAssessment from "./components/QuizAssessment.jsx";
 import LinearRegressionLesson from "./components/LinearRegressionLesson.jsx";
 import LogisticRegressionLesson from "./components/LogisticRegressionLesson.jsx";
 import KMeansLesson from "./components/KMeansLesson.jsx";
@@ -144,12 +145,13 @@ function App() {
         <p>{descriptions[topic.name] || "Explore the intuition, mathematical foundations, implementation patterns and practical uses of this topic."}</p>
       </section>
       <div className="topic-progress-row"><span>{completedTopics.includes(topic.name) ? "✓ Lesson completed" : "Track your learning"}</span><button className="lesson-check" onClick={() => markTopicComplete(topic.name)}>{completedTopics.includes(topic.name) ? "Mark as in progress" : "Mark lesson complete"}</button></div>
-      <nav className="tabs">
+      <nav className="tabs" aria-label="Lesson sections">
         {["Visualize", "Concepts", "Mathematics", "Python Code", "Practice"].map((name) => (
           <button className={tab === name ? "tab-active" : ""} onClick={() => setTab(name)} key={name}>{name}</button>
         ))}
       </nav>
       {tab === "Visualize" ? visualization : topic.name === "Linear Regression" ? <LinearRegressionLesson tab={tab} /> : topic.name === "Logistic Regression" ? <LogisticRegressionLesson tab={tab} /> : topic.name === "K-Means Clustering" ? <KMeansLesson tab={tab} /> : topic.name === "Hierarchical Clustering" ? <HierarchicalClusteringLesson tab={tab} /> : topic.name === "DBSCAN" ? <DBSCANLesson tab={tab} /> : topic.name === "PCA" ? <PCALesson tab={tab} /> : topic.name === "t-SNE" ? <TSNELesson tab={tab} /> : topic.name === "Isolation Forest" ? <IsolationForestLesson tab={tab} /> : topic.name === "Perceptrons" ? <PerceptronLesson tab={tab} /> : topic.name === "Activation Functions" ? <ActivationLesson tab={tab} /> : topic.name === "Backpropagation" ? <BackpropagationLesson tab={tab} /> : topic.name === "Convolutional Neural Networks" ? <CNNLesson tab={tab} /> : topic.name === "Recurrent Neural Networks" ? <RNNLesson tab={tab} /> : topic.name === "LSTM Networks" ? <LSTMLesson tab={tab} /> : topic.name === "GRU Networks" ? <GRULesson tab={tab} /> : topic.name === "Autoencoders" ? <AutoencoderLesson tab={tab} /> : topic.name === "Variational Autoencoders" ? <VAELesson tab={tab} /> : topic.name === "Generative Adversarial Networks" ? <GANLesson tab={tab} /> : topic.name === "Diffusion Models" ? <DiffusionLesson tab={tab} /> : isNLPTopic(topic.name) ? <NLPLesson topic={topic} tab={tab} /> : isRLTopic(topic.name) ? <RLLesson topic={topic} tab={tab} /> : isAppliedTopic(topic.name) ? <AppliedLesson topic={topic} tab={tab} /> : isAdvancedMLTopic(topic.name) ? <AdvancedMLLesson topic={topic} tab={tab} /> : isGenAITopic(topic.name) ? <GenAILesson topic={topic} tab={tab} /> : topic.name === "Gradient Descent" ? <GradientDescentLesson tab={tab} /> : topic.name === "Artificial Neural Networks" ? <ANNLesson tab={tab} /> : <LessonPanel topic={topic} tab={tab} />}
+      {tab === "Practice" && <QuizAssessment topic={topic} />}
     </>
   ) : (
     <>
@@ -172,9 +174,9 @@ function App() {
       <section id="curriculum">
         <div className="section-head">
           <div><span className="eyebrow">THE CURRICULUM</span><h2>Choose your next concept</h2><p>Start anywhere. Build understanding step by step.</p></div>
-          <input className="search" placeholder="⌕  Search topics..." value={query} onChange={(event) => setQuery(event.target.value)} />
+          <input className="search" aria-label="Search curriculum topics" placeholder="⌕  Search topics..." value={query} onChange={(event) => setQuery(event.target.value)} />
         </div>
-        <div className="filters">
+        <div className="filters" role="group" aria-label="Filter topics by learning path">
           <button className={category === "All topics" ? "filter-active" : ""} onClick={() => setCategory("All topics")}>All topics</button>
           {tracks.map((track) => (
             <button className={category === track.name ? "filter-active" : ""} key={track.name} onClick={() => setCategory(track.name)}>{track.name}</button>
@@ -198,6 +200,7 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header>
         <button className="brand" onClick={() => setTopic(null)}>
           <span className="brand-logo">✳</span>
@@ -216,7 +219,7 @@ function App() {
         ))}
         <div className="side-note"><b>Learn by doing</b><p>Explore concepts, experiment with parameters, and connect the math to code.</p></div>
       </aside>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {topicPage}
         <footer>THRILOK AI LEARNING LAB <span>Built for curious minds · Learn by understanding</span></footer>
       </main>
