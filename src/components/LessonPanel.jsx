@@ -3,12 +3,24 @@ import { getLesson } from "../data/lessonBlueprint.js";
 import { pythonLessonExamples } from "../data/pythonLessonExamples.js";
 
 function ProcessDiagram({ steps }) {
-  const labels = steps.slice(0, 4);
-  return <div className="lesson-flow" role="img" aria-label={"Learning workflow: " + labels.join(", then ")}>
-    {labels.map((step, i) => <React.Fragment key={i}>
-      <div className="lesson-flow-node"><small>STEP {i + 1}</small><b>{step}</b></div>
-      {i < labels.length - 1 && <span className="lesson-flow-arrow">→</span>}
-    </React.Fragment>)}
+  const [activeStep, setActiveStep] = useState(0);
+  const labels = steps.length ? steps : ["Understand the input", "Apply the method", "Inspect the result"];
+  const active = Math.min(activeStep, labels.length - 1);
+  return <div className="interactive-process">
+    <div className="lesson-flow" aria-label={"Learning workflow with " + labels.length + " steps"}>
+      {labels.map((step, i) => <React.Fragment key={i}>
+        <button type="button" className={"lesson-flow-node " + (active === i ? "active" : active > i ? "visited" : "")} aria-current={active === i ? "step" : undefined} onClick={() => setActiveStep(i)}>
+          <small>STEP {i + 1}</small><b>{step}</b>
+        </button>
+        {i < labels.length - 1 && <span className="lesson-flow-arrow" aria-hidden="true">→</span>}
+      </React.Fragment>)}
+    </div>
+    <div className="process-step-detail" aria-live="polite"><span>NOW EXPLORING · STEP {active + 1} OF {labels.length}</span><b>{labels[active]}</b><p>Focus on this stage before moving forward. Identify its inputs, the operation being performed and the output passed to the next stage.</p></div>
+    <div className="actions">
+      <button type="button" className="secondary" onClick={() => setActiveStep((v) => Math.max(0, v - 1))} disabled={active === 0}>← Previous step</button>
+      <button type="button" onClick={() => setActiveStep((v) => Math.min(labels.length - 1, v + 1))} disabled={active === labels.length - 1}>Next step →</button>
+      <button type="button" className="secondary" onClick={() => setActiveStep(0)}>↺ Restart</button>
+    </div>
   </div>;
 }
 
@@ -28,7 +40,7 @@ export default function LessonPanel({ topic, tab }) {
       <div className="lesson-block"><h3>01 · Simple definition</h3><p>{lesson.definition}</p></div>
       <div className="lesson-block"><h3>02 · Why does it matter?</h3><p>{lesson.why}</p></div>
       <div className="lesson-block"><h3>03 · How it works</h3><ol>{lesson.steps.map((s,i)=><li key={i}>{s}</li>)}</ol></div>
-      <div className="lesson-block"><h3>04 · Visual workflow</h3><ProcessDiagram steps={lesson.visualSteps}/><p className="hint">This is a conceptual process map. A dedicated interactive simulation is added separately when available.</p></div>
+      <div className="lesson-block"><h3>04 · Visual workflow</h3><ProcessDiagram steps={lesson.visualSteps}/><p className="hint">Select any stage or use the step controls to explore the sequence. The highlighted stage updates as you move through the workflow.</p></div>
       <div className="lesson-block"><h3>05 · Worked example</h3><p>{lesson.example}</p></div>
     </>}
     {tab === "Mathematics" && <>
