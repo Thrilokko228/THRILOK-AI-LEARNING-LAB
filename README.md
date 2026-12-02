@@ -8,7 +8,7 @@ A lightweight, browser-based AI learning platform for Machine Learning, Deep Lea
 - Topic workspaces: Visualize, Concepts, Mathematics, Python Code and Practice.
 - A shared lesson framework with definitions, purpose, algorithm steps, conceptual process maps, formula/symbol areas, examples, knowledge checks and interview prompts.
 - Interactive Linear Regression / Gradient Descent playground with live MSE, slope, intercept, learning-rate control and single-step updates.
-- Interactive K-Means and Hierarchical Clustering playgrounds, a step-by-step DBSCAN density explorer, PCA and t-SNE dimensionality-reduction explorers, an Isolation Forest anomaly explorer, illustrative attention-weight explorer and live single-neuron calculator.
+- Interactive playgrounds for regression, classification, polynomial features, regularization, tree impurity, ensembles, SVM margins, KNN, Naive Bayes, clustering, PCA/t-SNE, anomaly detection, neural networks, CNN filters, RNN/LSTM/GRU state, autoencoders, VAEs, GANs, diffusion, NLP, Transformers, RAG, vector search, reinforcement learning and applied AI.
 - From-scratch Python examples and automated algorithm tests for the implemented algorithms, including regression, clustering, dimensionality reduction, anomaly detection, neural networks, convolution, recurrent cells, autoencoders, VAEs, GANs, diffusion and NLP utilities.
 
 ## Lesson coverage status
