@@ -12,6 +12,6 @@ export function buildTopicQuiz(topicName, category) {
  return [
   {id:"concept",prompt:lesson.quiz.q,options:lesson.quiz.options,answer:lesson.quiz.answer,explanation:lesson.quiz.explain},
   {id:"process",prompt:"Which action is the first step when learning "+topicName+"?",options:steps,answer:steps.indexOf(first),explanation:"Start with this step: "+first},
-  {id:"code",prompt:"What is the first line printed by this topic\\u0027s Python demonstration?",options:outputs,answer:outputs.indexOf(expected),explanation:"The first output line is: "+expected+". "+example.note}
+  {id:"code",prompt:"What is the first line printed by the Python demonstration for this topic?",options:outputs,answer:outputs.indexOf(expected),explanation:"The first output line is: "+expected+". "+example.note}
  ];
 }
