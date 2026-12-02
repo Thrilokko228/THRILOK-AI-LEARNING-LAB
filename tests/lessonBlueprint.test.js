@@ -32,3 +32,13 @@ test("authored detailed seed lessons include topic-specific quiz explanations", 
     assert.ok(lesson.quiz.explain.length > 20);
   }
 });
+
+test("every curriculum topic now has a topic-specific equation and worked example", () => {
+  for (const topic of allTopics) {
+    const lesson = getLesson(topic.name, topic.category);
+    assert.notEqual(lesson.status, "outline", `Missing authored content for ${topic.name}`);
+    assert.ok(lesson.formula.length > 12, `Missing equation for ${topic.name}`);
+    assert.ok(lesson.example.length > 35, `Missing worked example for ${topic.name}`);
+    assert.ok(!lesson.example.toLowerCase().includes("planned"), topic.name);
+  }
+});
