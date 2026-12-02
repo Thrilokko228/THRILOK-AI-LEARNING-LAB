@@ -40,6 +40,9 @@ export const descriptions={
 "Q-Learning":"Learn action values from rewards and next-state estimates without requiring an environment model.",
 "Deep Q-Networks":"Use a neural network to approximate Q-values for large or complex state spaces.",
 "Policy Gradients":"Optimize a parameterized action policy directly using gradients of expected reward.",
+"AI Agents":"Observe context, plan actions, use tools and verify progress toward a goal.",
+"Model Evaluation":"Measure model quality on held-out data using task-appropriate metrics and error analysis.",
+"Responsible AI":"Design and deploy AI with attention to fairness, privacy, safety, transparency and accountability.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
