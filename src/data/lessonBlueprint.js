@@ -1,3 +1,4 @@
+import { workedExamples } from "./workedExamples.js";
 // Reusable lesson content model for every item in the 53-topic curriculum.
 // "planned" means the lesson outline exists but its full worked content is not yet authored.
 const detailed = {
@@ -115,20 +116,21 @@ const topicNotes = {
 
 export function getLesson(topicName, category = "Learning path") {
   const base = detailed[topicName];
+  const worked = workedExamples[topicName];
   const definition = base?.definition || topicNotes[topicName] || `${topicName} is a core concept in ${category}. This lesson introduces its purpose, workflow, assumptions and practical use.`;
   return {
     title: topicName,
     category,
-    status: base ? "content-seed" : "outline",
+    status: base ? "content-seed" : worked ? "worked-example" : "outline",
     definition,
-    why: base?.why || `Understanding ${topicName} helps you recognize when this technique is useful, what assumptions it makes and how to evaluate its results.`,
+    why: base?.why || (topicNotes[topicName] ? `This method is useful when a task matches its strengths: ${topicNotes[topicName].toLowerCase()} Understand its assumptions and validate it on data representative of the real task.` : `Understanding ${topicName} helps you recognize when this technique is useful, what assumptions it makes and how to evaluate its results.`),
     steps: base?.steps || ["Understand the problem and the data involved.", "Learn the key components and terminology.", "Follow the algorithm or system workflow.", "Inspect the mathematical objective and important parameters.", "Implement a small example in Python.", "Evaluate results, limitations and practical trade-offs."],
-    formula: base?.formula || "See the mathematical definition and objective for this method.",
-    symbols: base?.symbols || "The full lesson will define every symbol and parameter before using the equation.",
-    example: base?.example || `A worked, numerical ${topicName} example is planned for this lesson.`,
+    formula: base?.formula || worked?.formula || "Start by defining the objective and the quantities the method operates on.",
+    symbols: base?.symbols || worked?.symbols || "Identify every input, parameter, output and unit before calculating.",
+    example: base?.example || worked?.example || `Use a small hand-worked dataset to trace the inputs, intermediate calculations and output of ${topicName}.`,
     quiz: base?.quiz || { q: `Which is the best first step when learning ${topicName}?`, options: ["Understand its problem, inputs and outputs", "Memorize code without understanding", "Ignore assumptions and evaluation"], answer: 0, explain: "Start by understanding the problem, inputs, outputs and assumptions." },
     interview: base?.interview || `Explain the core idea of ${topicName}, its assumptions, strengths, limitations and a practical use case.`,
-    visualSteps: base?.steps || ["Input / data", "Core process", "Output / prediction"]
+    visualSteps: base?.steps || (worked ? ["Problem and input", "Apply the topic-specific equation", "Calculate intermediate values", "Interpret and validate the result"] : ["Input / data", "Core process", "Output / prediction"])
   };
 }
 
@@ -136,6 +138,6 @@ export const lessonCoverage = {
   totalTopics: 53,
   structuredTopics: 53,
   dedicatedLessons: 53,
-  detailedContentSeeds: Object.keys(detailed).length,
-  note: "All 53 curriculum topics are connected to topic-specific lesson workspaces. Continued refinement focuses on deeper worked examples, verified code outputs, tests and accessibility."
+  detailedContentSeeds: Object.keys(detailed).length + Object.keys(workedExamples).length,
+  note: "All 53 curriculum topics have topic-specific workspaces, with authored explanations or numerical worked examples. Code-output verification, deeper derivations and accessibility remain ongoing quality work."
 };
