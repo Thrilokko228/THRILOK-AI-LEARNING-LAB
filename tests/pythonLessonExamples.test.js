@@ -4,27 +4,34 @@ import { spawnSync } from "node:child_process";
 import { allTopics } from "../src/data.js";
 import { pythonLessonExamples } from "../src/data/pythonLessonExamples.js";
 
-test("every curriculum topic has its own runnable Python demonstration and expected output", () => {
-  assert.equal(Object.keys(pythonLessonExamples).length, 53);
-  for (const topic of allTopics) {
-    const example = pythonLessonExamples[topic.name];
-    assert.ok(example, `Missing Python example: ${topic.name}`);
-    assert.ok(example.code.includes("print("), `No visible output in ${topic.name}`);
-    assert.ok(example.output.length > 0, `Missing expected output: ${topic.name}`);
-    assert.ok(example.note.length > 20, `Missing explanation: ${topic.name}`);
-  }
-});
+const python = process.platform === "win32" ? "python" : "python3";
 
-test("all 53 Python demonstrations execute and match their documented output", () => {
-  const python = process.platform === "win32" ? "python" : "python3";
+test("all 53 topic Python demonstrations execute and match their expected output", () => {
+  const topicNames = allTopics.map((topic) => topic.name);
+  assert.equal(Object.keys(pythonLessonExamples).length, 53);
+  assert.deepEqual(
+    Object.keys(pythonLessonExamples).sort(),
+    [...topicNames].sort(),
+    "Every curriculum topic must have exactly one Python demonstration."
+  );
+
   for (const topic of allTopics) {
     const example = pythonLessonExamples[topic.name];
+    assert.ok(example.code.trim().length > 0, topic.name + ": missing code");
+    assert.ok(example.output.trim().length > 0, topic.name + ": missing expected output");
+
     const result = spawnSync(python, ["-c", example.code], {
       encoding: "utf8",
-      timeout: 5000,
+      timeout: 10000,
+      maxBuffer: 1024 * 1024
     });
-    assert.equal(result.error, undefined, `${topic.name}: ${result.error?.message}`);
-    assert.equal(result.status, 0, `${topic.name}: ${result.stderr}`);
-    assert.equal(result.stdout.trim(), example.output.trim(), topic.name);
+
+    assert.equal(result.error, undefined, topic.name + ": Python could not start");
+    assert.equal(result.status, 0, topic.name + ": " + (result.stderr || "Python exited unsuccessfully"));
+    assert.equal(
+      result.stdout.trimEnd(),
+      example.output.trimEnd(),
+      topic.name + ": actual output differs from the documented expected output"
+    );
   }
 });

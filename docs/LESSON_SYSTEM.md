@@ -16,11 +16,12 @@ Every one of the 53 curriculum topics uses the same learning contract:
 
 ## Current implementation status
 
-- All 53 topics have a structured lesson record and a reusable lesson UI; all topics now include a topic-specific equation, symbol definitions and a numerical worked example.
+- All 53 topics have a structured lesson record and a reusable lesson UI; all topics include a topic-specific equation, symbol definitions and a numerical worked example.
+- All 53 curriculum topics have topic-specific Python teaching demonstrations with documented expected output. A Node test executes each demonstration with Python and compares the actual stdout with its expected output on every CI run. These are deliberately small, dependency-free calculation examples, not full production training pipelines.
 - All 53 curriculum topics are connected to topic-specific lesson workspaces. Shared lesson components cover related topics while providing distinct topic explanations, equations, code examples and interactive controls.
 - Browser simulations include regression optimization, classification probability, clustering and dendrograms, density clustering, PCA/t-SNE projections, anomaly scoring, perceptron gates, activation curves, backpropagation on XOR, convolution filters, recurrent hidden states, LSTM/GRU gates, latent-space compression and sampling, adversarial losses, diffusion noising, tokenization, embedding similarity, attention and causal masking.
 - The attention-weight explorer and several neural/generative demonstrations are explicitly educational simulations; they do not claim to expose outputs from or train a production-scale pretrained model.
-- The full 53-topic curriculum is wired to topic-specific lesson content and a relevant interactive learning workspace. The automated suite currently contains 112 JavaScript tests. CI syntax-checks all 22 Python examples and executes the 15 examples that use only the standard library; seven examples requiring PyTorch, NumPy or scikit-learn are syntax-only so CI remains lightweight. The latest verified run passed. Continued refinement is still needed for deeper digit-by-digit derivations, expected output for every external-dependency example, more edge-case tests and accessibility review.
+- CI also syntax-checks all standalone Python example files and executes the standard-library-only scripts. Continued refinement is still needed for deeper digit-by-digit derivations, more topic-specific exercises and edge-case tests, accessibility review and visual QA across screen sizes.
 
 ## Rollout order
 
