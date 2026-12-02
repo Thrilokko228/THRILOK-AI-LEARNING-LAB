@@ -1,3 +1,34 @@
 
 /* Consistent numerical walkthroughs on every topic mathematics tab */
 .math-walkthrough{max-width:950px;margin:20px 0;padding:22px;border:1px solid #2a3d54;border-radius:10px;background:#0b1625}.math-walkthrough>h2{margin:8px 0 18px}.math-walkthrough-block{padding:16px 0;border-bottom:1px solid #203248}.math-walkthrough-block:last-of-type{border-bottom:0}.math-walkthrough-block h3{font:600 15px "Space Grotesk";color:#dce9f7;margin:0 0 10px}.math-walkthrough-block h4{font:600 12px "DM Mono";color:#73dbe7;margin:16px 0 8px}.math-walkthrough-block p{font-size:12px;line-height:1.8;color:#9aadc3}.math-walkthrough-block pre{white-space:pre;overflow:auto;background:#080f1b;border:1px solid #273b52;border-radius:8px;padding:16px;color:#b9e6e8;font:11px/1.8 "DM Mono"}@media(max-width:760px){.math-walkthrough{padding:15px}}
+
+
+/* Topic-linked visual explanation: each selectable stage comes from the lesson's actual algorithm steps. */
+.visual-explanation{margin:22px 0 28px;padding:clamp(18px,3vw,28px);border:1px solid #29445d;border-radius:18px;background:linear-gradient(145deg,#0c1b2b 0%,#0a1422 75%);box-shadow:0 18px 50px rgba(0,0,0,.16)}
+.visual-explanation-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+.visual-explanation-heading h2{margin:7px 0 8px;color:#e8f3ff;font:600 clamp(20px,3vw,27px) "Space Grotesk",sans-serif}
+.visual-explanation-heading p{max-width:680px;margin:0;color:#a8bacd;font-size:13px;line-height:1.7}
+.visual-step-count{flex:none;padding:7px 10px;border:1px solid #31516a;border-radius:999px;color:#83dce8;font:11px "DM Mono",monospace}
+.visual-flow{display:flex;align-items:stretch;gap:9px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin}
+.visual-flow-step{display:flex;flex:1 0 145px;min-width:145px;min-height:100px;flex-direction:column;align-items:flex-start;gap:12px;padding:13px;border:1px solid #2b4056;border-radius:12px;background:#101f30;color:#dce9f7;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.visual-flow-step:hover{border-color:#5a9cab;transform:translateY(-2px)}
+.visual-flow-step.is-active{border-color:#58d5e5;background:linear-gradient(150deg,rgba(37,117,139,.34),#102538);box-shadow:0 0 0 2px rgba(88,213,229,.1)}
+.visual-flow-step.is-complete{border-color:#39776e;background:#102a2b}
+.visual-flow-number{display:grid;width:27px;height:27px;place-items:center;border-radius:8px;background:#20384c;color:#83dce8;font:12px "DM Mono",monospace}
+.visual-flow-step.is-active .visual-flow-number{background:#58d5e5;color:#07131e}
+.visual-flow-step.is-complete .visual-flow-number{background:#39776e;color:#e8fff7}
+.visual-flow-label{font-size:12px;line-height:1.5;font-weight:600}
+.visual-flow-connector{align-self:center;flex:none;color:#55718a;font-size:20px}
+.visual-flow-connector.passed{color:#69d6bb}
+.visual-explanation-detail{padding:17px;border:1px solid #253c53;border-radius:13px;background:rgba(5,14,25,.58)}
+.visual-detail-topline{display:flex;justify-content:space-between;gap:12px;color:#83dce8;font:10px "DM Mono",monospace;letter-spacing:.06em}
+.visual-detail-track{height:5px;margin:10px 0 16px;overflow:hidden;border-radius:99px;background:#203248}
+.visual-detail-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#58d5e5,#9b8af5);transition:width .2s}
+.visual-explanation-detail h3{margin:0 0 8px;color:#eff7ff;font:600 17px "Space Grotesk",sans-serif}
+.visual-explanation-detail p{margin:0;color:#b1c2d4;font-size:13px;line-height:1.75}
+.visual-explanation-detail .visual-detail-hint{margin-top:8px;color:#7f9ab2;font-size:11px}
+.visual-explanation-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.visual-explanation-actions button{min-height:36px}
+.visual-explanation button:focus-visible{outline:3px solid #f3c969;outline-offset:3px}
+@media(max-width:640px){.visual-explanation{padding:16px;margin:16px 0 22px}.visual-explanation-heading{gap:10px}.visual-step-count{font-size:9px}.visual-flow-step{flex-basis:132px;min-width:132px;min-height:94px}.visual-detail-topline{font-size:9px}.visual-explanation-actions button{flex:1 1 110px}}
+@media(prefers-reduced-motion:reduce){.visual-flow-step,.visual-detail-track i{transition:none}.visual-flow-step:hover{transform:none}}
