@@ -20,6 +20,7 @@ export const descriptions={
 "Activation Functions":"Apply nonlinear transformations such as sigmoid, tanh and ReLU to neuron outputs.",
 "Backpropagation":"Calculate neural-network gradients backward through layers using the chain rule.",
 "Convolutional Neural Networks":"Learn spatial image features using convolution filters, nonlinear activations and pooling.",
+"Recurrent Neural Networks":"Process sequential data with a hidden state that carries context from earlier time steps.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
