@@ -20,7 +20,7 @@ Every one of the 53 curriculum topics uses the same learning contract:
 - Dedicated detailed lessons and interactive modules are implemented for Linear Regression, Logistic Regression, K-Means Clustering, Hierarchical Clustering, DBSCAN, PCA and t-SNE. Additional topic-specific content seeds exist for Gradient Descent, Artificial Neural Networks and Self-Attention.
 - Browser simulations include regression optimization, classification probability, clustering and dendrograms, density clustering, PCA/t-SNE projections, anomaly scoring, perceptron gates, activation curves, backpropagation on XOR, convolution filters, recurrent hidden states, LSTM/GRU gates, latent-space compression and sampling, adversarial losses, diffusion noising, tokenization, embedding similarity, attention and causal masking.
 - The attention-weight explorer is explicitly illustrative; it is not claiming to expose attention weights from a trained language model.
-- The other 25 topics still use the shared lesson framework and need dedicated topic-specific work. A shared component can support several related NLP topics, but each lesson still contains topic-specific material and controls.
+- The full 53-topic curriculum is now wired to topic-specific lesson content and a relevant interactive learning workspace. Several related topics share a reusable component with different topic-specific explanations and controls. Continued refinement is still needed to deepen numerical walkthroughs, code outputs, tests and accessibility.
 
 ## Rollout order
 
