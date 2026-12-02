@@ -17,6 +17,7 @@ export const descriptions={
 "t-SNE":"Visualize high-dimensional data in two or three dimensions while emphasizing local neighborhood relationships.",
 "Isolation Forest":"Detect unusual observations by measuring how quickly random decision trees isolate each point.",
 "Perceptrons":"Compute a weighted sum of inputs and apply a threshold to make a binary prediction.",
+"Activation Functions":"Apply nonlinear transformations such as sigmoid, tanh and ReLU to neuron outputs.",
 "Self-Attention":"Let each token build a context-aware representation by weighting other tokens.",
 "Artificial Neural Networks":"Combine weighted inputs, biases and nonlinear activation functions to learn patterns.",
 "Gradient Descent":"Improve model parameters by moving opposite the gradient of a loss function."
