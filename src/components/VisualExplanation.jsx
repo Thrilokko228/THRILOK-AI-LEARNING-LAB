@@ -74,7 +74,6 @@ export default function VisualExplanation({ topic }) {
               className={"visual-flow-step" + (active === index ? " is-active" : index < active ? " is-complete" : "")}
               onClick={() => setActive(index)}
               aria-pressed={active === index}
-              aria-label={"Stage " + (index + 1) + ": " + step}
             >
               <span className="visual-flow-number">{index < active ? "✓" : String(index + 1).padStart(2, "0")}</span>
               <span className="visual-flow-label">{step}</span>
